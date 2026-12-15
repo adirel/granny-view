@@ -61,7 +61,7 @@ dotnet test tests/GrannyView.Core.Tests
 ## Roadmap / Status
 
 - ✅ Project scaffold, CI and destination naming
-- ⏳ App shell: tray, start with Windows, summer theme, Hebrew/English
+- ✅ App shell: tray, start with Windows, summer theme, Hebrew/English
 - ⏳ Detect SD cards and cameras (Windows import service)
 - ⏳ Remember already-copied photos
 - ⏳ Edit recipe, file naming and plural texts

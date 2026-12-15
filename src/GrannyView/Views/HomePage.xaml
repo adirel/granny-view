@@ -1,0 +1,28 @@
+<Page
+    x:Class="GrannyView.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:services="using:GrannyView.Services"
+    Background="{StaticResource SandBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Padding="24,16">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Image Source="ms-appx:///Assets/Sun.png" Width="40" Height="40" />
+                <TextBlock services:Loc.Key="App_Title" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button x:Name="SettingsButton" HorizontalAlignment="Right" Style="{StaticResource IconButtonStyle}"
+                    Click="OnSettingsClick" services:Loc.Key="Header_Settings">
+                <FontIcon Glyph="&#xE713;" />
+            </Button>
+        </Grid>
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" MaxWidth="520">
+            <Image Source="ms-appx:///Assets/Sun.png" Width="140" Height="140" />
+            <TextBlock services:Loc.Key="Home_Waiting" Style="{StaticResource TitleTextStyle}" TextAlignment="Center" />
+            <TextBlock services:Loc.Key="Home_Hint" Style="{StaticResource BodyTextStyle}" TextAlignment="Center" Opacity="0.75" />
+        </StackPanel>
+    </Grid>
+</Page>
