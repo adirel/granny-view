@@ -6,39 +6,46 @@ namespace GrannyView.Services;
 /// <summary>Finds import sources that appeared since the last call (design §6.2).</summary>
 public sealed class SourceResolver
 {
-    private readonly HashSet<string> _seenImportIds = new();
-    private readonly HashSet<string> _seenDrives = new(StringComparer.OrdinalIgnoreCase);
+    // Each resolve records what is connected, so a card that was removed counts as new when it comes back.
+    private readonly PresenceTracker _importIds = new();
+    private readonly PresenceTracker _drives = new();
 
-    /// <summary>Marks everything connected right now as already seen (called at app start).</summary>
+    /// <summary>Marks everything connected right now as already seen (called when Windows starts the app).</summary>
     public async Task PrimeAsync()
     {
-        foreach (var s in await SafeFindAllAsync()) _seenImportIds.Add(s.Id);
-        foreach (var d in RemovableDrivesWithDcim()) _seenDrives.Add(d.Name);
+        _importIds.Prime((await SafeFindAllAsync()).Select(s => s.Id));
+        _drives.Prime(RemovableDrivesWithDcim().Select(d => d.Name));
     }
 
-    /// <summary>Treats everything connected as new again (AutoPlay asked us to look at the card now).</summary>
+    /// <summary>Treats everything connected as new again (the user or AutoPlay asked us to look now).</summary>
     public void ForgetSeen()
     {
-        _seenImportIds.Clear();
-        _seenDrives.Clear();
+        _importIds.Forget();
+        _drives.Forget();
     }
+
+    /// <summary>Root paths of removable drives that hold photos (a DCIM folder); used by the drive poll.</summary>
+    public static IReadOnlyList<string> PhotoCardDrives() => RemovableDrivesWithDcim().Select(d => d.Name).ToList();
 
     public async Task<IReadOnlyList<IImportSource>> ResolveNewAsync()
     {
         var result = new List<IImportSource>();
         var current = await SafeFindAllAsync();
-        _seenImportIds.IntersectWith(current.Select(s => s.Id));
+        var newIds = _importIds.Update(current.Select(s => s.Id)).ToHashSet();
         foreach (var s in current)
-            if (_seenImportIds.Add(s.Id)) result.Add(new WindowsImportSource(s));
+            if (newIds.Contains(s.Id)) result.Add(new WindowsImportSource(s));
 
         var drives = RemovableDrivesWithDcim().ToList();
-        _seenDrives.IntersectWith(drives.Select(d => d.Name));
+        var newDrives = _drives.Update(drives.Select(d => d.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var d in drives)
         {
-            if (!_seenDrives.Add(d.Name)) continue;
+            if (!newDrives.Contains(d.Name)) continue;
             // Fallback: the import service did not report anything new, but a card with DCIM appeared.
             if (result.Count == 0) result.Add(CreateFolderSource(d));
         }
+
+        DetectionLog.Note($"resolve: import service sees [{string.Join(", ", current.Select(s => s.DisplayName))}], " +
+                          $"photo cards [{string.Join(", ", drives.Select(d => d.Name))}] -> new: [{string.Join(", ", result.Select(r => r.DisplayName))}]");
         return result;
     }
 

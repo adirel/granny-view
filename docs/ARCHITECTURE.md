@@ -13,8 +13,13 @@
 Two independent ways, so a card is never missed:
 
 1. **Always running.** A startup task starts the app hidden at sign-in (tray icon). Device watchers notice
-   a card or camera being plugged in and open the photo grid. Cards already inserted when the app starts
-   are ignored, so a card left in the reader does not pop up at every boot.
+   a card or camera being plugged in and open the photo grid. Because built-in card readers often raise
+   no device event when a card is pushed in, the list of removable drives with a `DCIM` folder is also
+   checked every two seconds (`DeviceMonitor`, `ChangeDetector`). Removals are recorded too
+   (`PresenceTracker`), so the same card counts as new when it is plugged back in. Cards already inserted
+   when Windows starts the app are ignored (so a card left in the reader does not pop up at every boot),
+   but opening the window from the Start menu or the tray looks at every connected card again.
+   Detection steps are written to `detection.log`.
 2. **Windows AutoPlay.** The package registers as an AutoPlay handler (`Package.appxmanifest`):
    - memory cards: content event `ShowPicturesOnArrival` (a volume with a `DCIM` folder), started with `--autoplay`.
    - Cameras are **not** registered with AutoPlay: Windows rejects `windows.autoPlayDevice` for full-trust

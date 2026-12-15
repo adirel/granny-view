@@ -14,6 +14,13 @@ public sealed class DeviceMonitor : IDisposable
 
     private static readonly TimeSpan SettleDelay = TimeSpan.FromSeconds(2);
 
+    // Built-in card readers often raise no device event when a card is pushed in (the reader is already
+    // there; only its media changes), so the drive list is also checked every two seconds.
+    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(2);
+    private readonly ChangeDetector _cards = new();
+    private DispatcherQueueTimer? _poll;
+    private int _polling;
+
     private readonly SourceResolver _resolver;
     private readonly DispatcherQueue _dispatcher;
     private readonly List<DeviceWatcher> _watchers = new();
@@ -39,16 +46,46 @@ public sealed class DeviceMonitor : IDisposable
         foreach (var selector in new[] { WpdSelector, StorageDevice.GetDeviceSelector() })
         {
             var w = DeviceInformation.CreateWatcher(selector);
-            w.Added += (_, _) => { if (Volatile.Read(ref _ready) == _watchers.Count) Schedule(); };
+            w.Added += (_, d) =>
+            {
+                if (Volatile.Read(ref _ready) != _watchers.Count) return;
+                DetectionLog.Note($"device added: {d.Name}");
+                Schedule();
+            };
             // All three handlers are required, or Added stops firing after the first enumeration.
             w.Updated += (_, _) => { };
-            w.Removed += (_, _) => { };
+            // A removal is resolved too, so the same card counts as new when it is plugged back in.
+            w.Removed += (_, _) => { if (Volatile.Read(ref _ready) == _watchers.Count) Schedule(); };
             w.EnumerationCompleted += (_, _) => Interlocked.Increment(ref _ready);
             _watchers.Add(w);
         }
         foreach (var w in _watchers) w.Start();
+        StartDrivePoll();
         if (includePresent) Schedule();
     }
+
+    private void StartDrivePoll() => _dispatcher.TryEnqueue(() =>
+    {
+        _poll = _dispatcher.CreateTimer();
+        _poll.Interval = PollInterval;
+        _poll.IsRepeating = true;
+        _poll.Tick += async (_, _) =>
+        {
+            if (Interlocked.Exchange(ref _polling, 1) == 1) return; // a slow drive is still being checked
+            try
+            {
+                var cards = await Task.Run(SourceResolver.PhotoCardDrives);
+                if (_cards.HasChanged(cards))
+                {
+                    DetectionLog.Note($"photo cards now: [{string.Join(", ", cards)}]");
+                    Schedule();
+                }
+            }
+            catch (Exception ex) { CrashLog.Write(ex); }
+            finally { Volatile.Write(ref _polling, 0); }
+        };
+        _poll.Start();
+    });
 
     /// <summary>
     /// AutoPlay reported a card while we were already running. After the usual settle delay, if
@@ -87,6 +124,7 @@ public sealed class DeviceMonitor : IDisposable
 
     public void Dispose()
     {
+        _poll?.Stop();
         foreach (var w in _watchers)
             if (w.Status is DeviceWatcherStatus.Started or DeviceWatcherStatus.EnumerationCompleted) w.Stop();
         _watchers.Clear();

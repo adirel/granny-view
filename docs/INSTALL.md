@@ -42,7 +42,15 @@ Copied photos stay in the Pictures folder.
 
 ## If something goes wrong
 
-Errors are written to `%LocalAppData%\GrannyView\crash.log`. Send that file along with a short description.
+Granny View keeps two small logs: `crash.log` (errors) and `detection.log` (which cards and cameras it noticed).
+Windows keeps them in the app's private folder. Paste this into the File Explorer address bar to open it:
+
+```
+%LocalAppData%\Packages\GrannyView_7d5vdn9qtfn0p\LocalCache\Local\GrannyView
+```
+
+(If that folder does not exist, open `%LocalAppData%\Packages`, then the folder that starts with `GrannyView_`,
+then `LocalCache\Local\GrannyView`.) Send both files along with a short description.
 
 ---
 
@@ -92,6 +100,18 @@ Errors are written to `%LocalAppData%\GrannyView\crash.log`. Send that file alon
 
 ## אם משהו לא עובד
 
-שגיאות נכתבות לקובץ `%LocalAppData%\GrannyView\crash.log`. שלחו את הקובץ יחד עם תיאור קצר.
+Granny View שומרת שני קבצי יומן קטנים: `crash.log` (שגיאות) ו-`detection.log` (אילו כרטיסים ומצלמות היא זיהתה).
+הם נמצאים בתיקייה הפרטית של האפליקציה. מדביקים את זה בשורת הכתובת של סייר הקבצים:
+
+<div dir="ltr">
+
+```
+%LocalAppData%\Packages\GrannyView_7d5vdn9qtfn0p\LocalCache\Local\GrannyView
+```
+
+</div>
+
+(אם התיקייה לא קיימת: פותחים את `%LocalAppData%\Packages`, נכנסים לתיקייה שמתחילה ב-`GrannyView_`,
+ואז ל-`LocalCache\Local\GrannyView`.) שלחו את שני הקבצים יחד עם תיאור קצר.
 
 </div>

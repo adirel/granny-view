@@ -6,6 +6,19 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2-alpha] - 2026-12-15
+
+### Fixed
+- A card was not always noticed when plugged in:
+  - putting the same card back in after removing it was ignored (removals were never recorded);
+  - cards pushed into a card reader built into the PC often raise no device event, so the drive list is
+    now also checked every two seconds;
+  - a card that was already in when the app was opened from the Start menu or the tray was ignored.
+- "No new photos on the card" is now shown in the window when it is open, not only as a tray message.
+
+### Added
+- `detection.log` next to `crash.log`, recording what was plugged in and what was found.
+
 ## [0.1.1-alpha] - 2026-12-15
 
 ### Fixed
@@ -29,6 +42,7 @@ First alpha, for installing on Granny's PC and testing with her SD card and came
 - Windows AutoPlay integration: Granny View is offered when a memory card or camera is connected.
 - Self-contained, signed MSIX package with a one-click installer (Install.cmd), certificate script and install guide (English/Hebrew).
 
-[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.1-alpha...HEAD
+[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.2-alpha...HEAD
+[0.1.2-alpha]: https://github.com/adirel/granny-view/compare/v0.1.1-alpha...v0.1.2-alpha
 [0.1.1-alpha]: https://github.com/adirel/granny-view/compare/v0.1.0-alpha...v0.1.1-alpha
 [0.1.0-alpha]: https://github.com/adirel/granny-view/releases/tag/v0.1.0-alpha
