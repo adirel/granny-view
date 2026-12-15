@@ -135,7 +135,17 @@ public sealed class WindowsImportSource : IImportSource
         }
         finally
         {
-            try { Directory.Delete(staging, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            // Never leave a temporary folder (or sub-folders) in the day folder: anything the service put
+            // there that was not moved yet goes flat into the day folder, never overwriting.
+            try
+            {
+                var leftovers = StagingFolder.FlattenInto(staging, destinationFolder);
+                if (leftovers.Count > 0) DetectionLog.Note($"{DisplayName}: moved {leftovers.Count} leftover file(s) out of the import folder");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                CrashLog.Write(ex);
+            }
         }
     }
 
@@ -147,7 +157,9 @@ public sealed class WindowsImportSource : IImportSource
                    ?? importedNames.FirstOrDefault();
         name = Path.GetFileName(name);
         if (name is null) return new ImportedFile(photo, null, "not imported");
-        var from = Path.Combine(staging, name);
+        // The import service may create sub-folders inside the staging folder: look anywhere below it.
+        var from = StagingFolder.Find(staging, name);
+        if (from is null) return new ImportedFile(photo, null, "not imported");
         var to = DestinationPlanner.UniquePath(destinationFolder, photo.FileName, File.Exists);
         try
         {

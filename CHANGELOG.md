@@ -20,6 +20,9 @@ and this project uses [Semantic Versioning](https://semver.org/).
   - the edit preview uses the app's own temp folder (a real path the import service can write to) and
     shows a message if a photo cannot be opened.
 - Thumbnail, scan and edit-preview failures are written to `detection.log`.
+- Photos copied from a camera ended up in a hidden `.granny-import-…` folder with sub-folders inside the
+  date folder. Each photo is now found wherever the import service put it and moved straight into the
+  date folder (`Pictures\yyyy-MM-dd\photo.jpg`); anything left over is moved there too, never overwriting.
 
 ## [0.1.2-alpha] - 2026-12-15
 
