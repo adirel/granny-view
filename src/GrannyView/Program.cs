@@ -25,7 +25,7 @@ public static class Program
             var context = new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread());
             SynchronizationContext.SetSynchronizationContext(context);
             var app = new App();
-            keyInstance.Activated += (_, _) => app.OnRedirectedActivation();
+            keyInstance.Activated += (_, e) => app.OnRedirectedActivation(e);
         });
         return 0;
     }

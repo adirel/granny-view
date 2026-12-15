@@ -19,6 +19,7 @@ public sealed class DeviceMonitor : IDisposable
     private readonly List<DeviceWatcher> _watchers = new();
     private DispatcherQueueTimer? _debounce;
     private int _ready;
+    private Func<bool>? _rescanAllIf;
 
     public DeviceMonitor(SourceResolver resolver, DispatcherQueue dispatcher)
     {
@@ -29,9 +30,12 @@ public sealed class DeviceMonitor : IDisposable
     /// <summary>Raised on the UI thread with the sources that just arrived.</summary>
     public event EventHandler<IReadOnlyList<IImportSource>>? SourcesArrived;
 
-    public async Task StartAsync()
+    /// <param name="includePresent">
+    /// False at a normal start (cards already in the PC are ignored); true when AutoPlay launched us for a card.
+    /// </param>
+    public async Task StartAsync(bool includePresent = false)
     {
-        await _resolver.PrimeAsync();
+        if (!includePresent) await _resolver.PrimeAsync();
         foreach (var selector in new[] { WpdSelector, StorageDevice.GetDeviceSelector() })
         {
             var w = DeviceInformation.CreateWatcher(selector);
@@ -43,6 +47,17 @@ public sealed class DeviceMonitor : IDisposable
             _watchers.Add(w);
         }
         foreach (var w in _watchers) w.Start();
+        if (includePresent) Schedule();
+    }
+
+    /// <summary>
+    /// AutoPlay reported a card while we were already running. After the usual settle delay, if
+    /// <paramref name="stillNeeded"/> says nothing is on screen for it, look at every connected source again.
+    /// </summary>
+    public void RescanAll(Func<bool> stillNeeded)
+    {
+        _rescanAllIf = stillNeeded;
+        Schedule();
     }
 
     private void Schedule() => _dispatcher.TryEnqueue(() =>
@@ -61,6 +76,7 @@ public sealed class DeviceMonitor : IDisposable
         {
             try
             {
+                if (Interlocked.Exchange(ref _rescanAllIf, null) is { } stillNeeded && stillNeeded()) _resolver.ForgetSeen();
                 var sources = await _resolver.ResolveNewAsync();
                 if (sources.Count > 0) SourcesArrived?.Invoke(this, sources);
             }

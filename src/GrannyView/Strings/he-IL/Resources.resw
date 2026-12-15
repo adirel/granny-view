@@ -88,4 +88,5 @@
   <data name="Dialog_Yes" xml:space="preserve"><value>כן</value></data>
   <data name="Dialog_No" xml:space="preserve"><value>לא</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>משהו השתבש בקריאת הכרטיס. {0} תמונות נשמרו. נסו לחבר אותו שוב.</value></data>
+  <data name="AutoPlay_Action" xml:space="preserve"><value>העתקת תמונות חדשות</value></data>
 </root>

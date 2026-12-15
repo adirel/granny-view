@@ -4,7 +4,7 @@
 
 **Plug in the camera card. See the new photos. Press one button. Done.**
 
-![status](https://img.shields.io/badge/status-in%20development-orange)
+![status](https://img.shields.io/badge/status-alpha-yellow)
 ![release](https://img.shields.io/github/v/release/adirel/granny-view?include_prereleases)
 ![build](https://img.shields.io/github/actions/workflow/status/adirel/granny-view/build.yml)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
@@ -41,11 +41,16 @@ want and press **"Sync X photos"**. The photos are copied to `Pictures\<today's 
 
 ## Install
 
-See [docs/INSTALL.md](docs/INSTALL.md).
+1. Download `GrannyView-<version>-x64.zip` from the [latest release](https://github.com/adirel/granny-view/releases) and unzip it.
+2. Double-click **Install.cmd** and approve the one Windows permission prompt.
+3. Look for the ☀ next to the clock. Done.
+
+Step-by-step guide (English and Hebrew), updating and uninstalling: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## How to use
 
-1. Plug in the SD card or connect the camera.
+1. Plug in the SD card or connect the camera. Granny View opens by itself: it runs quietly next to the clock,
+   and it is also offered in the Windows AutoPlay pop-up ("Copy new photos — Granny View").
 2. Look at the photos. Untick the ones you don't want.
 3. Press **Sync**. The photos are in your Pictures folder under today's date.
 
@@ -62,7 +67,8 @@ dotnet test tests/GrannyView.Core.Tests
 
 - ✅ Project scaffold, CI and destination naming
 - ✅ App shell: tray, start with Windows, summer theme, Hebrew/English
-- ⏳ Detect SD cards and cameras (Windows import service)
+- ✅ Detect SD cards and cameras (Windows import service)
+- ✅ Windows AutoPlay integration (memory cards and USB cameras)
 - ✅ Remember already-copied photos
 - ✅ Edit recipe, file naming and plural texts
 - ✅ SD card folder-scan fallback
@@ -73,7 +79,8 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ Blurred sync progress overlay
 - ✅ Settings screen
 - ✅ Summer polish and accessibility
-- 🚧 Installer and first release (package and install guide ready; release after real-device testing)
+- ✅ One-click installer and first alpha release
+- ⏳ Real-device testing and screenshots
 
 ## Documentation
 

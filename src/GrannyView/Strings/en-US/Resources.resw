@@ -88,4 +88,5 @@
   <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
   <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Something went wrong reading the card. {0} photos were saved. Try plugging it in again.</value></data>
+  <data name="AutoPlay_Action" xml:space="preserve"><value>Copy new photos</value></data>
 </root>

@@ -16,6 +16,13 @@ public sealed class SourceResolver
         foreach (var d in RemovableDrivesWithDcim()) _seenDrives.Add(d.Name);
     }
 
+    /// <summary>Treats everything connected as new again (AutoPlay asked us to look at the card now).</summary>
+    public void ForgetSeen()
+    {
+        _seenImportIds.Clear();
+        _seenDrives.Clear();
+    }
+
     public async Task<IReadOnlyList<IImportSource>> ResolveNewAsync()
     {
         var result = new List<IImportSource>();

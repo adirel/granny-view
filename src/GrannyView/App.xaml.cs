@@ -67,16 +67,25 @@ public partial class App : Application
         Localization.LanguageChanged += (_, _) => RebuildUi();
         CreateTray();
 
+        var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
+        var byAutoPlay = AutoPlay.IsAutoPlay(activation);
+
         _devices = new DeviceMonitor(new SourceResolver(), _dispatcher);
         _devices.SourcesArrived += async (_, sources) => await OnSourcesArrivedAsync(sources);
-        _ = _devices.StartAsync();
+        // Launched by AutoPlay: the card is already in, so look at it right away instead of ignoring it.
+        _ = _devices.StartAsync(includePresent: byAutoPlay);
 
-        var kind = AppInstance.GetCurrent().GetActivatedEventArgs().Kind;
-        if (kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
+        if (activation.Kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
     }
 
-    /// <summary>Called when a second launch is redirected to this instance.</summary>
-    public void OnRedirectedActivation() => _dispatcher?.TryEnqueue(ShowMainWindow);
+    /// <summary>Called when a second launch (Start menu, AutoPlay) is redirected to this instance.</summary>
+    public void OnRedirectedActivation(AppActivationArguments args) => _dispatcher?.TryEnqueue(() =>
+    {
+        ShowMainWindow();
+        // Usually the running app has already seen the card; if nothing is on screen for it, look again.
+        if (AutoPlay.IsAutoPlay(args))
+            _devices?.RescanAll(() => CurrentSession is null && _waiting.Count == 0 && !(_window?.Overlay.IsRunning ?? false));
+    });
 
     /// <summary>Edit previews are temporary copies; remove any left from earlier runs.</summary>
     private static void CleanPreviewFolder()
