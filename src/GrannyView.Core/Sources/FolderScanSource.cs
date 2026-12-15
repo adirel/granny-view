@@ -23,7 +23,7 @@ public sealed class FolderScanSource : IImportSource
 
     public string DisplayName { get; }
 
-    public Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct) => Task.Run<IReadOnlyList<PhotoItem>>(() =>
+    public Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct, IProgress<int>? found = null) => Task.Run<IReadOnlyList<PhotoItem>>(() =>
     {
         var dcim = Path.Combine(_root, "DCIM");
         var scanRoot = Directory.Exists(dcim) ? dcim : _root;
@@ -36,7 +36,9 @@ public sealed class FolderScanSource : IImportSource
             var info = new FileInfo(path);
             var taken = ExifDateReader.TryRead(path) ?? info.LastWriteTime;
             photos.Add(new PhotoItem(path, info.Name, info.Length, taken, DisplayName));
+            if (photos.Count % 25 == 0) found?.Report(photos.Count);
         }
+        found?.Report(photos.Count);
         return photos;
     }, ct);
 

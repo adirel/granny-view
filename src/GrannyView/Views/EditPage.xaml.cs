@@ -53,15 +53,17 @@ public sealed partial class EditPage : Page
     {
         try
         {
-            var path = await CopyToPreviewFolderAsync(_args!);
+            var path = await GetReadablePathAsync(_args!);
             var loaded = await ImageLoader.LoadAsync(path, PreviewLongEdge);
-            _bitmap = CanvasBitmap.CreateFromSoftwareBitmap(Preview, loaded.Bitmap);
+            // The shared device is the one CanvasControl draws with, and it exists before the control loads.
+            _bitmap = CanvasBitmap.CreateFromSoftwareBitmap(CanvasDevice.GetSharedDevice(), loaded.Bitmap);
             Preview.Invalidate();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException
-                                       or System.Runtime.InteropServices.COMException)
+        catch (Exception ex)
         {
             CrashLog.Write(ex);
+            DetectionLog.Note($"edit preview failed for {_args?.Photo.FileName}: {ex.GetType().Name}: {ex.Message}");
+            LoadFailedText.Visibility = Visibility.Visible;
         }
         finally
         {
@@ -70,10 +72,14 @@ public sealed partial class EditPage : Page
         }
     }
 
-    /// <summary>Reads one photo off the card into a temp folder (read-only for the card).</summary>
-    private static async Task<string> CopyToPreviewFolderAsync(Args args)
+    /// <summary>
+    /// A path the photo can be decoded from. Photos on a card with a drive letter are read in place
+    /// (read only); photos on a camera are first copied into a private temp folder.
+    /// </summary>
+    private static async Task<string> GetReadablePathAsync(Args args)
     {
-        var folder = Path.Combine(Path.GetTempPath(), "GrannyView", "preview", Guid.NewGuid().ToString("N")[..8]);
+        if (Path.IsPathRooted(args.Photo.Id) && File.Exists(args.Photo.Id)) return args.Photo.Id;
+        var folder = Path.Combine(AppPaths.PreviewFolder, Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         string? path = null;
         await args.Session.Source.ImportAsync([args.Photo], folder,

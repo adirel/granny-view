@@ -13,6 +13,10 @@ public static class UiFormat
 
     public static Thickness SelectedBorder(bool selected) => new(selected ? 4 : 0);
 
+    /// <summary>"3 of 12 selected" next to a day header.</summary>
+    public static string DayCount(int selected, int total) =>
+        App.Current.Localization.Format("Grid_DaySelected", selected, total);
+
     public static string DayHeader(DateOnly day)
     {
         var loc = App.Current.Localization;

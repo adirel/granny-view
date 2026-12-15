@@ -89,4 +89,8 @@
   <data name="Dialog_No" xml:space="preserve"><value>לא</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>משהו השתבש בקריאת הכרטיס. {0} תמונות נשמרו. נסו לחבר אותו שוב.</value></data>
   <data name="AutoPlay_Action" xml:space="preserve"><value>העתקת תמונות חדשות</value></data>
+  <data name="Home_Scanning" xml:space="preserve"><value>מחפשת תמונות ב{0}…</value></data>
+  <data name="Home_ScanningCount" xml:space="preserve"><value>נמצאו עד עכשיו {0} תמונות</value></data>
+  <data name="Edit_LoadFailed" xml:space="preserve"><value>לא הצלחנו לפתוח את התמונה הזו. אפשר לחזור ולנסות שוב.</value></data>
+  <data name="Grid_DaySelected" xml:space="preserve"><value>נבחרו {0} מתוך {1}</value></data>
 </root>

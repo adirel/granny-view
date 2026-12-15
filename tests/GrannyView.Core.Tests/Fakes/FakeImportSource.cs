@@ -28,7 +28,7 @@ public sealed class FakeImportSource : IImportSource
         return photo;
     }
 
-    public Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<PhotoItem>>(Photos);
+    public Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct, IProgress<int>? found = null) => Task.FromResult<IReadOnlyList<PhotoItem>>(Photos);
 
     public Task<IRandomAccessStream?> GetThumbnailAsync(PhotoItem photo, CancellationToken ct) => Task.FromResult<IRandomAccessStream?>(null);
 

@@ -24,6 +24,35 @@ public sealed class FolderScanSourceTests : IDisposable
         public void Report(ImportedFile value) => Items.Add(value);
     }
 
+    private sealed class Counts : IProgress<int>
+    {
+        public List<int> Values { get; } = new();
+        public void Report(int value) { lock (Values) Values.Add(value); }
+    }
+
+    [Fact]
+    public async Task Scan_ReportsHowManyPhotosFoundSoFar()
+    {
+        for (var i = 0; i < 60; i++) Put($@"DCIM\100\p{i:D3}.jpg");
+        Put(@"DCIM\100\clip.mp4");
+        var counts = new Counts();
+        var found = await new FolderScanSource(_root, "SD").FindPhotosAsync(default, counts);
+        Assert.NotEmpty(counts.Values);
+        Assert.Equal(counts.Values.Order(), counts.Values);   // only goes up
+        Assert.Equal(found.Count, counts.Values[^1]);          // ends at the total
+    }
+
+    [Fact]
+    public async Task Thumbnail_ForJpegOnCard_IsReturned()
+    {
+        Put(@"DCIM\100\x.jpg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "exif_2024-07-01.jpg")));
+        var source = new FolderScanSource(_root, "SD");
+        var photo = (await source.FindPhotosAsync(default)).Single();
+        using var thumb = await source.GetThumbnailAsync(photo, default);
+        Assert.NotNull(thumb);
+        Assert.True(thumb!.Size > 0);
+    }
+
     [Fact]
     public async Task Scan_FindsPhotosOnly()
     {

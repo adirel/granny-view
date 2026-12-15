@@ -40,6 +40,9 @@
             <Grid>
                 <canvas:CanvasControl x:Name="Preview" Draw="OnDraw" ClearColor="#FFFFFDF8" />
                 <ProgressRing x:Name="LoadingRing" IsActive="True" Width="56" Height="56" Foreground="{StaticResource CoralBrush}" />
+                <TextBlock x:Name="LoadFailedText" services:Loc.Key="Edit_LoadFailed" Visibility="Collapsed"
+                           Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxWidth="360" />
             </Grid>
         </Border>
 

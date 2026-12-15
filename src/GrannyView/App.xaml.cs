@@ -95,7 +95,7 @@ public partial class App : Application
     /// <summary>Edit previews are temporary copies; remove any left from earlier runs.</summary>
     private static void CleanPreviewFolder()
     {
-        try { Directory.Delete(Path.Combine(Path.GetTempPath(), "GrannyView", "preview"), recursive: true); }
+        try { Directory.Delete(AppPaths.PreviewFolder, recursive: true); }
         catch (DirectoryNotFoundException) { }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
@@ -188,16 +188,25 @@ public partial class App : Application
         foreach (var source in sources)
         {
             IReadOnlyList<PhotoItem> fresh;
+            var scanHome = BeginScanning(source);
+            var started = DateTime.Now;
             try
             {
-                fresh = Sync.OnlyNew(await source.FindPhotosAsync(CancellationToken.None));
+                // Progress<int> reports back on the UI thread (the app's synchronization context).
+                var found = new Progress<int>(n => scanHome?.UpdateScanning(Localization.Format("Home_ScanningCount", n)));
+                var all = await source.FindPhotosAsync(CancellationToken.None, found);
+                fresh = Sync.OnlyNew(all);
+                DetectionLog.Note($"{source.DisplayName}: scanned {all.Count} photos in {(DateTime.Now - started).TotalSeconds:0.0}s");
             }
-            catch (SourceDisconnectedException) { continue; }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
+            catch (SourceDisconnectedException) { scanHome?.HideStatus(); continue; }
+            catch (Exception ex)
             {
                 CrashLog.Write(ex);
+                DetectionLog.Note($"{source.DisplayName}: scan failed: {ex.GetType().Name}: {ex.Message}");
+                scanHome?.HideStatus();
                 continue;
             }
+            scanHome?.HideStatus();
 
             DetectionLog.Note($"{source.DisplayName}: {fresh.Count} new photos");
             if (fresh.Count == 0)
@@ -248,6 +257,23 @@ public partial class App : Application
     }
 
     // ---- Tray -------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Shows "Looking for photos on …" on the home screen while a card is scanned (opening the window first
+    /// if the user wants it opened on connect). Returns null when the screen is busy with something else.
+    /// </summary>
+    private HomePage? BeginScanning(IImportSource source)
+    {
+        var wantsWindow = Settings.AutoOpenOnConnect || Settings.AutoSync;
+        if (CurrentSession is not null || (_window?.Overlay.IsRunning ?? false)) return null;
+        if (!wantsWindow && !(_window?.IsShown ?? false)) return null;
+        var window = EnsureWindow();
+        if (window.Frame.Content is not HomePage) NavigateHome();
+        window.BringToFront();
+        var home = window.Frame.Content as HomePage;
+        home?.ShowScanning(Localization.Format("Home_Scanning", source.DisplayName));
+        return home;
+    }
 
     public void ShowTrayMessage(string title, string message) => _tray?.ShowNotification(title, message);
 

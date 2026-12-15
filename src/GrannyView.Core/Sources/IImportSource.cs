@@ -9,7 +9,8 @@ public interface IImportSource
 {
     string DisplayName { get; }
 
-    Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct);
+    /// <summary>Lists every photo on the device. <paramref name="found"/> gets the running count while scanning.</summary>
+    Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct, IProgress<int>? found = null);
 
     /// <summary>A small (~200 px) thumbnail, or null if the device has none.</summary>
     Task<IRandomAccessStream?> GetThumbnailAsync(PhotoItem photo, CancellationToken ct);

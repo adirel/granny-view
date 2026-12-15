@@ -26,14 +26,15 @@ public sealed class WindowsImportSource : IImportSource
 
     public string DisplayName => string.IsNullOrWhiteSpace(_source.DisplayName) ? _source.Model : _source.DisplayName;
 
-    public async Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct)
+    public async Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct, IProgress<int>? found = null)
     {
         try
         {
             _session?.Dispose();
             _items.Clear();
             _session = _source.CreateImportSession();
-            _found = await _session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectAll).AsTask(ct);
+            _found = await _session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectAll)
+                .AsTask(ct, new CountProgress(found));
 
             var photos = new List<PhotoItem>();
             foreach (var item in _found.FoundItems)
@@ -53,9 +54,23 @@ public sealed class WindowsImportSource : IImportSource
 
     public async Task<IRandomAccessStream?> GetThumbnailAsync(PhotoItem photo, CancellationToken ct)
     {
-        if (!_items.TryGetValue(photo.Id, out var item) || item.Thumbnail is null) return null;
-        try { return await item.Thumbnail.OpenReadAsync().AsTask(ct); }
-        catch (COMException) { return null; }
+        if (!_items.TryGetValue(photo.Id, out var item)) return null;
+        if (item.Thumbnail is null)
+        {
+            DetectionLog.Note($"{DisplayName}: no thumbnail from the device for {photo.FileName}");
+            return null;
+        }
+        // Copy into memory: the device stream may be closed or slow by the time the image decodes it.
+        using var device = await item.Thumbnail.OpenReadAsync().AsTask(ct);
+        var memory = new InMemoryRandomAccessStream();
+        await RandomAccessStream.CopyAsync(device, memory).AsTask(ct);
+        memory.Seek(0);
+        return memory;
+    }
+
+    private sealed class CountProgress(IProgress<int>? target) : IProgress<uint>
+    {
+        public void Report(uint value) => target?.Report((int)value);
     }
 
     public async Task ImportAsync(IReadOnlyList<PhotoItem> photos, string destinationFolder, IProgress<ImportedFile> onEach, CancellationToken ct)
@@ -120,7 +135,17 @@ public sealed class WindowsImportSource : IImportSource
         }
         finally
         {
-            try { Directory.Delete(staging, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            // Never leave a temporary folder (or sub-folders) in the day folder: anything the service put
+            // there that was not moved yet goes flat into the day folder, never overwriting.
+            try
+            {
+                var leftovers = StagingFolder.FlattenInto(staging, destinationFolder);
+                if (leftovers.Count > 0) DetectionLog.Note($"{DisplayName}: moved {leftovers.Count} leftover file(s) out of the import folder");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                CrashLog.Write(ex);
+            }
         }
     }
 
@@ -132,7 +157,9 @@ public sealed class WindowsImportSource : IImportSource
                    ?? importedNames.FirstOrDefault();
         name = Path.GetFileName(name);
         if (name is null) return new ImportedFile(photo, null, "not imported");
-        var from = Path.Combine(staging, name);
+        // The import service may create sub-folders inside the staging folder: look anywhere below it.
+        var from = StagingFolder.Find(staging, name);
+        if (from is null) return new ImportedFile(photo, null, "not imported");
         var to = DestinationPlanner.UniquePath(destinationFolder, photo.FileName, File.Exists);
         try
         {
