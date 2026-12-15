@@ -67,7 +67,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ Edit recipe, file naming and plural texts
 - ✅ SD card folder-scan fallback
 - ✅ Sync engine (copy, edits, cancel, card removed)
-- ⏳ Settings storage
+- ✅ Settings storage
 - ⏳ Photo grid with day groups and selection
 - ⏳ Live edit screen
 - ⏳ Blurred sync progress overlay
