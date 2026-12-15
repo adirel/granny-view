@@ -35,7 +35,7 @@ try {
     Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!App"
 
     Write-Host ''
-    Write-Host 'Done! Look for the sun next to the clock. / !סיום - השמש מופיעה ליד השעון'
+    Write-Host 'Done! Look for the sun next to the clock.'
 }
 catch {
     Write-Host ''
