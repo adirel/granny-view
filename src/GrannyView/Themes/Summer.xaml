@@ -16,6 +16,16 @@
     <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
     <SolidColorBrush x:Key="CardBrush" Color="#FFFFFDF8" />
 
+    <!-- Hover / press: every button warms up to sunny yellow, text stays ink (contrast ≥ 4.5:1) -->
+    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFD98A" />
+    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFFFC93C" />
+    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF2B2B2B" />
+    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FF2B2B2B" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF2EC4B6" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF26AFA2" />
+    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FFFF7A59" />
+    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFFF7A59" />
+
     <x:Double x:Key="BodyFontSize">16</x:Double>
     <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
     <CornerRadius x:Key="ButtonCornerRadius">16</CornerRadius>

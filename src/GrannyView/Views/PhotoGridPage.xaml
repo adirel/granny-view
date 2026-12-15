@@ -86,7 +86,7 @@
                         <Border Width="36" Height="36" CornerRadius="18" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Top"
                                 Background="{StaticResource SeaBrush}" BorderBrush="White" BorderThickness="2"
                                 Visibility="{x:Bind views:UiFormat.VisibleIf(IsSelected), Mode=OneWay}">
-                            <FontIcon Glyph="&#xE73E;" FontSize="18" Foreground="White" />
+                            <FontIcon Glyph="&#xE73E;" FontSize="18" Foreground="{StaticResource InkBrush}" FontWeight="Bold" />
                         </Border>
                         <Border Width="32" Height="32" CornerRadius="16" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top"
                                 Background="{StaticResource SunBrush}"
