@@ -35,6 +35,8 @@ public sealed class SyncService
         if (!TryPrepare(syncRoot, dayFolder))
             return new SyncResult(SyncOutcome.DestinationUnavailable, 0, [], dayFolder);
 
+        // Never copy a photo twice, even if a stale session is synced again.
+        selected = OnlyNew(selected);
         var saved = new List<ImportedFile>();
         var skipped = new List<ImportedFile>();
         var total = selected.Count;
@@ -68,6 +70,11 @@ public sealed class SyncService
         catch (SourceDisconnectedException)
         {
             outcome = SyncOutcome.SourceLost;
+        }
+        catch (Exception)
+        {
+            // Anything unexpected from the device: keep what was copied and report it honestly.
+            outcome = SyncOutcome.Failed;
         }
 
         // Edits are rendered from our own fresh copies, so the card is never touched.
@@ -111,8 +118,15 @@ public sealed class SyncService
             {
                 // Replacing our own just-made copy, never a file that was there before.
                 var tmp = copy + ".edit.tmp";
-                await _renderer.RenderAsync(copy, recipe, tmp, CancellationToken.None);
-                File.Move(tmp, copy, overwrite: true);
+                try
+                {
+                    await _renderer.RenderAsync(copy, recipe, tmp, CancellationToken.None);
+                    File.Move(tmp, copy, overwrite: true);
+                }
+                finally
+                {
+                    if (File.Exists(tmp)) File.Delete(tmp);
+                }
             }
             else
             {
@@ -121,9 +135,9 @@ public sealed class SyncService
             }
             return null;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException
-                                       or System.Runtime.InteropServices.COMException)
+        catch (Exception ex)
         {
+            // Any render failure keeps the original copy; the photo is listed as not edited.
             return "edit not applied: " + ex.Message;
         }
     }

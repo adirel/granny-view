@@ -145,6 +145,13 @@ public partial class App : Application
 
     private void ShowSession(ImportSession session)
     {
+        // A queued card may have been synced meanwhile: show only what is still new.
+        var fresh = Sync.OnlyNew(session.Catalog.All);
+        if (fresh.Count != session.Catalog.All.Count)
+        {
+            if (fresh.Count == 0) { FinishSession(); return; }
+            session = new ImportSession(session.Source, new PhotoCatalog(fresh));
+        }
         CurrentSession = session;
         EnsureWindow().Frame.Navigate(typeof(PhotoGridPage), session);
         _window!.Frame.BackStack.Clear();
@@ -185,13 +192,14 @@ public partial class App : Application
             }
 
             var session = new ImportSession(source, new PhotoCatalog(fresh));
-            if (Settings.AutoSync)
+            var screenFree = CurrentSession is null && !(_window?.Overlay.IsRunning ?? false);
+            if (Settings.AutoSync && screenFree)
             {
-                Enqueue(session);
+                ShowSession(session);
                 ShowMainWindow();
                 StartSync(session);
             }
-            else if (Settings.AutoOpenOnConnect)
+            else if (Settings.AutoOpenOnConnect || Settings.AutoSync)
             {
                 Enqueue(session);
                 ShowMainWindow();
@@ -265,10 +273,6 @@ public partial class App : Application
         _window.ApplyLanguage();
         var page = _window.Frame.CurrentSourcePageType ?? typeof(HomePage);
         var param = (_window.Frame.Content as FrameworkElement)?.Tag;
-        // Drop cached pages so they are rebuilt with the new language.
-        var cacheSize = _window.Frame.CacheSize;
-        _window.Frame.CacheSize = 0;
-        _window.Frame.CacheSize = cacheSize;
         _window.Frame.Navigate(page, param);
         _window.Frame.BackStack.Clear();
     }

@@ -13,9 +13,31 @@ public static class Loc
     public static string GetKey(DependencyObject obj) => (string)obj.GetValue(KeyProperty);
     public static void SetKey(DependencyObject obj, string value) => obj.SetValue(KeyProperty, value);
 
+    private static readonly List<WeakReference<DependencyObject>> Tracked = new();
+    private static bool _subscribed;
+
     private static void OnKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (e.NewValue is not string key) return;
+        if (!_subscribed)
+        {
+            App.Current.Localization.LanguageChanged += (_, _) => RefreshAll();
+            _subscribed = true;
+        }
+        Tracked.Add(new WeakReference<DependencyObject>(d));
+        Apply(d, key);
+    }
+
+    /// <summary>Re-applies every live element's text after a language switch (cached pages included).</summary>
+    private static void RefreshAll()
+    {
+        Tracked.RemoveAll(w => !w.TryGetTarget(out _));
+        foreach (var w in Tracked)
+            if (w.TryGetTarget(out var d) && GetKey(d) is { } key) Apply(d, key);
+    }
+
+    private static void Apply(DependencyObject d, string key)
+    {
         var text = App.Current.Localization.Get(key);
         switch (d)
         {

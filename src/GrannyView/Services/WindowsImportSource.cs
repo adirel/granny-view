@@ -60,7 +60,21 @@ public sealed class WindowsImportSource : IImportSource
 
     public async Task ImportAsync(IReadOnlyList<PhotoItem> photos, string destinationFolder, IProgress<ImportedFile> onEach, CancellationToken ct)
     {
-        if (_session is null || _found is null) throw new InvalidOperationException("FindPhotosAsync must run first.");
+        // A find result is used for one import only: the edit preview and the real sync each scan afresh,
+        // so an earlier import can never leave the result unusable.
+        PhotoImportSession session;
+        PhotoImportFindItemsResult found;
+        var items = new Dictionary<string, PhotoImportItem>();
+        try
+        {
+            session = _source.CreateImportSession();
+            found = await session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectNone).AsTask(ct);
+            foreach (var item in found.FoundItems) items[item.ItemKey.ToString()] = item;
+        }
+        catch (COMException ex) when (DeviceGone.Contains(ex.HResult))
+        {
+            throw new SourceDisconnectedException(DisplayName, ex);
+        }
 
         // Windows names imported files itself; import into a private staging folder inside the day
         // folder and then move each file next to it under a name that never overwrites (spec §6.6).
@@ -71,26 +85,25 @@ public sealed class WindowsImportSource : IImportSource
 
         try
         {
-            _found.SelectNone();
             foreach (var p in photos)
-                if (_items.TryGetValue(p.Id, out var item)) item.IsSelected = true;
+                if (items.TryGetValue(p.Id, out var item)) item.IsSelected = true;
 
-            _session.DestinationFolder = await StorageFolder.GetFolderFromPathAsync(staging).AsTask(ct);
-            _session.SubfolderCreationMode = PhotoImportSubfolderCreationMode.DoNotCreateSubfolders;
-            _session.DestinationFileNamePrefix = "";
+            session.DestinationFolder = await StorageFolder.GetFolderFromPathAsync(staging).AsTask(ct);
+            session.SubfolderCreationMode = PhotoImportSubfolderCreationMode.DoNotCreateSubfolders;
 
             void OnImported(PhotoImportFindItemsResult _, PhotoImportItemImportedEventArgs e)
             {
                 var id = e.ImportedItem.ItemKey.ToString();
                 if (!byKey.TryGetValue(id, out var photo)) return;
                 reported.Add(id);
-                onEach.Report(MoveOut(photo, staging, destinationFolder, e.ImportedItem.ImportedFileNames));
+                try { onEach.Report(MoveOut(photo, staging, destinationFolder, e.ImportedItem.ImportedFileNames)); }
+                catch (Exception ex) { onEach.Report(new ImportedFile(photo, null, ex.Message)); }
             }
 
-            _found.ItemImported += OnImported;
+            found.ItemImported += OnImported;
             try
             {
-                await _found.ImportItemsAsync().AsTask(ct);
+                await found.ImportItemsAsync().AsTask(ct);
             }
             catch (COMException ex) when (DeviceGone.Contains(ex.HResult))
             {
@@ -98,7 +111,8 @@ public sealed class WindowsImportSource : IImportSource
             }
             finally
             {
-                _found.ItemImported -= OnImported;
+                found.ItemImported -= OnImported;
+                session.Dispose();
             }
 
             foreach (var p in photos)
@@ -112,7 +126,11 @@ public sealed class WindowsImportSource : IImportSource
 
     private static ImportedFile MoveOut(PhotoItem photo, string staging, string destinationFolder, IReadOnlyList<string> importedNames)
     {
-        var name = importedNames.FirstOrDefault(n => PhotoFormats.IsPhoto(n)) ?? importedNames.FirstOrDefault();
+        var ext = Path.GetExtension(photo.FileName);
+        var name = importedNames.FirstOrDefault(n => Path.GetExtension(n).Equals(ext, StringComparison.OrdinalIgnoreCase))
+                   ?? importedNames.FirstOrDefault(n => PhotoFormats.IsPhoto(n))
+                   ?? importedNames.FirstOrDefault();
+        name = Path.GetFileName(name);
         if (name is null) return new ImportedFile(photo, null, "not imported");
         var from = Path.Combine(staging, name);
         var to = DestinationPlanner.UniquePath(destinationFolder, photo.FileName, File.Exists);

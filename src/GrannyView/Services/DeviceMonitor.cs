@@ -36,6 +36,8 @@ public sealed class DeviceMonitor : IDisposable
         {
             var w = DeviceInformation.CreateWatcher(selector);
             w.Added += (_, _) => { if (Volatile.Read(ref _ready) == _watchers.Count) Schedule(); };
+            // All three handlers are required, or Added stops firing after the first enumeration.
+            w.Updated += (_, _) => { };
             w.Removed += (_, _) => { };
             w.EnumerationCompleted += (_, _) => Interlocked.Increment(ref _ready);
             _watchers.Add(w);

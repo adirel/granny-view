@@ -15,6 +15,7 @@ public sealed class FakeImportSource : IImportSource
     public List<PhotoItem> Photos { get; } = new();
     public HashSet<string> FailIds { get; } = new();
     public int? DisconnectAfter { get; set; }
+    public (int After, Exception Error)? ThrowAfter { get; set; }
     public int ImportCalls { get; private set; }
 
     public PhotoItem Add(string fileName, byte[]? bytes = null, DateTime? taken = null, string? folder = null)
@@ -39,6 +40,7 @@ public sealed class FakeImportSource : IImportSource
         {
             ct.ThrowIfCancellationRequested();
             if (DisconnectAfter == done) throw new SourceDisconnectedException(DisplayName);
+            if (ThrowAfter is { } t && t.After == done) throw t.Error;
             if (FailIds.Contains(p.Id))
             {
                 onEach.Report(new ImportedFile(p, null, "read error"));

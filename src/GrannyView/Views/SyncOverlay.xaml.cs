@@ -36,10 +36,11 @@ public sealed partial class SyncOverlay : UserControl
             _result = await app.Sync.SyncAsync(session.Source, selected, app.Settings.SyncFolder,
                 new Progress<SyncProgress>(UpdateProgress), _cts.Token);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
+        catch (Exception ex)
         {
+            // Whatever happens, the overlay must reach the result panel.
             CrashLog.Write(ex);
-            _result = new SyncResult(SyncOutcome.DestinationUnavailable, 0, [], app.Settings.SyncFolder);
+            _result = new SyncResult(SyncOutcome.Failed, 0, [], app.Settings.SyncFolder);
         }
         finally
         {
@@ -102,6 +103,7 @@ public sealed partial class SyncOverlay : UserControl
             SyncOutcome.SourceLost => (loc.Get("Sync_SourceLostTitle"), loc.Format("Sync_SourceLost", r.Saved)),
             SyncOutcome.DestinationUnavailable => (loc.Get("Sync_ProblemTitle"), loc.Format("Sync_NoDestination", App.Current.Settings.SyncFolder)),
             SyncOutcome.Cancelled => (loc.Get("Sync_StoppedTitle"), loc.Format("Sync_Stopped", r.Saved)),
+            SyncOutcome.Failed => (loc.Get("Sync_ProblemTitle"), loc.Format("Sync_Failed", r.Saved)),
             _ => (loc.Format("Sync_Done_" + Core.Text.PluralRules.For(r.Saved), r.Saved), loc.Get("Sync_DoneHint")),
         };
 

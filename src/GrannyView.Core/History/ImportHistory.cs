@@ -10,6 +10,7 @@ namespace GrannyView.Core.History;
 public sealed class ImportHistory : IDisposable
 {
     private readonly SqliteConnection _db;
+    private readonly Lock _gate = new(); // records arrive from copy threads while the UI checks for new photos
 
     public ImportHistory(string dbPath)
     {
@@ -37,18 +38,27 @@ public sealed class ImportHistory : IDisposable
 
     public void Clear() => Execute("DELETE FROM imports");
 
-    public void Dispose() => _db.Dispose();
+    public void Dispose()
+    {
+        lock (_gate) _db.Dispose();
+    }
 
     private void Execute(string sql, params (string Name, object Value)[] args)
     {
-        using var cmd = Command(sql, args);
-        cmd.ExecuteNonQuery();
+        lock (_gate)
+        {
+            using var cmd = Command(sql, args);
+            cmd.ExecuteNonQuery();
+        }
     }
 
     private object? Scalar(string sql, params (string Name, object Value)[] args)
     {
-        using var cmd = Command(sql, args);
-        return cmd.ExecuteScalar();
+        lock (_gate)
+        {
+            using var cmd = Command(sql, args);
+            return cmd.ExecuteScalar();
+        }
     }
 
     private SqliteCommand Command(string sql, (string Name, object Value)[] args)

@@ -185,6 +185,28 @@ public sealed class SyncServiceTests : IDisposable
         Assert.Equal(5, last.BytesTotal);
     }
 
+    [Fact]
+    public async Task Sync_AlreadyRecordedPhotos_NotCopiedAgain()
+    {
+        var a = _card.Add("a.jpg");
+        _card.Add("b.jpg");
+        _history.Record(a.Key, "earlier");
+        var result = await Run();
+        Assert.Equal(1, result.Saved);
+        Assert.False(File.Exists(Path.Combine(DayFolder, "a.jpg")));
+    }
+
+    [Fact]
+    public async Task Sync_UnexpectedSourceError_ReportsFailedWithSavedCount()
+    {
+        for (var i = 0; i < 3; i++) _card.Add($"p{i}.jpg");
+        _card.ThrowAfter = (2, new InvalidOperationException("device said no"));
+        var result = await Run();
+        Assert.Equal(SyncOutcome.Failed, result.Outcome);
+        Assert.Equal(2, result.Saved);
+        Assert.Equal(2, _history.Count);
+    }
+
     public void Dispose()
     {
         _history.Dispose();

@@ -10,6 +10,6 @@ public sealed record ImportedFile(PhotoItem Photo, string? DestinationPath, stri
 
 public sealed record SyncProgress(int Done, int Total, long BytesDone, long BytesTotal, PhotoItem? Current);
 
-public enum SyncOutcome { Completed, Cancelled, SourceLost, DestinationUnavailable }
+public enum SyncOutcome { Completed, Cancelled, SourceLost, DestinationUnavailable, Failed }
 
 public sealed record SyncResult(SyncOutcome Outcome, int Saved, IReadOnlyList<ImportedFile> Skipped, string DestinationFolder);

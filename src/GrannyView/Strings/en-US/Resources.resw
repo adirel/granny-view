@@ -87,4 +87,5 @@
   <data name="Settings_ForgetConfirm" xml:space="preserve"><value>Next time, all photos on the card will show as new. Continue?</value></data>
   <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
   <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Something went wrong reading the card. {0} photos were saved. Try plugging it in again.</value></data>
 </root>

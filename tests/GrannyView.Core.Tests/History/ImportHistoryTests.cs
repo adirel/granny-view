@@ -58,6 +58,19 @@ public sealed class ImportHistoryTests : IDisposable
         Assert.True(h.Contains(Key with { FileName = "img_1.jpg" }));
     }
 
+    [Fact]
+    public void ConcurrentRecordAndContains_DoNotThrow()
+    {
+        using var h = new ImportHistory(DbPath);
+        Parallel.For(0, 400, i =>
+        {
+            var key = new PhotoKey($"IMG_{i}.JPG", i, DateTime.Today);
+            h.Record(key, "x");
+            Assert.True(h.Contains(key));
+        });
+        Assert.Equal(400, h.Count);
+    }
+
     public void Dispose()
     {
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();

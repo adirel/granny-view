@@ -25,6 +25,7 @@ public sealed partial class PhotoGridPage : Page
         _session = (ImportSession)e.Parameter;
         Tag = _session;
         SourceText.Text = _session.Source.DisplayName;
+        GroupedPhotos.Source = null; // re-create day headers (they follow the language)
         GroupedPhotos.Source = _session.Catalog.Groups;
         _session.Catalog.PropertyChanged += OnCatalogChanged;
         UpdateSyncButton();
