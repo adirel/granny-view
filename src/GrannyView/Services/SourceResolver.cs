@@ -36,14 +36,12 @@ public sealed class SourceResolver
         var drives = RemovableDrivesWithDcim().ToList();
         var newDrives = _drives.Update(drives.Select(d => d.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        // A card with a drive letter (SD in a reader, or a camera showing up as a drive) is read straight
-        // from its DCIM folder: thumbnails and the edit preview come from the files themselves, and the
-        // scan can count as it goes. The import service is used for cameras and phones without a drive letter.
+        // Card drives are read from their files; the import service only for cameras without a drive letter.
+        var plan = SourcePlan.Choose([.. newIds], [.. drives.Select(d => d.Name)], [.. newDrives]);
         foreach (var d in drives)
-            if (newDrives.Contains(d.Name)) result.Add(CreateFolderSource(d));
-        if (result.Count == 0)
-            foreach (var s in current)
-                if (newIds.Contains(s.Id)) result.Add(new WindowsImportSource(s));
+            if (plan.Drives.Contains(d.Name, StringComparer.OrdinalIgnoreCase)) result.Add(CreateFolderSource(d));
+        foreach (var s in current)
+            if (plan.ImportIds.Contains(s.Id)) result.Add(new WindowsImportSource(s));
 
         DetectionLog.Note($"resolve: import service sees [{string.Join(", ", current.Select(s => s.DisplayName))}], " +
                           $"photo cards [{string.Join(", ", drives.Select(d => d.Name))}] -> new: [{string.Join(", ", result.Select(r => r.DisplayName))}]");

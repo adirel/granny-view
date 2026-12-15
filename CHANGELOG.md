@@ -6,6 +6,17 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.6-alpha] - 2026-12-15
+
+### Fixed
+- The app sometimes closed a few seconds after the photos appeared (`0xc000027b` in `Microsoft.UI.Xaml.dll`).
+  Thumbnail loading read the grid's event arguments after waiting for the image, when they are no longer
+  valid, and an error there closed the app without reaching `crash.log`. The tile is now checked through
+  its container, and any error while loading a thumbnail is logged instead.
+- A card in a card reader was read through the Windows import service (shown as "Camera", ~80 s for 3,000
+  photos) when the import service noticed it before the drive check did. A card with a drive letter is now
+  always read straight from its files.
+
 ## [0.1.5-alpha] - 2026-12-15
 
 ### Fixed
@@ -74,7 +85,8 @@ First alpha, for installing on Granny's PC and testing with her SD card and came
 - Windows AutoPlay integration: Granny View is offered when a memory card or camera is connected.
 - Self-contained, signed MSIX package with a one-click installer (Install.cmd), certificate script and install guide (English/Hebrew).
 
-[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.5-alpha...HEAD
+[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.6-alpha...HEAD
+[0.1.6-alpha]: https://github.com/adirel/granny-view/compare/v0.1.5-alpha...v0.1.6-alpha
 [0.1.5-alpha]: https://github.com/adirel/granny-view/compare/v0.1.4-alpha...v0.1.5-alpha
 [0.1.4-alpha]: https://github.com/adirel/granny-view/compare/v0.1.3-alpha...v0.1.4-alpha
 [0.1.3-alpha]: https://github.com/adirel/granny-view/compare/v0.1.2-alpha...v0.1.3-alpha
