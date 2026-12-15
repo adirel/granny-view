@@ -11,6 +11,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - While a card is being scanned, the window shows "Looking for photos on …" with a spinner and a running
   count of the photos found so far.
+- Each shooting day in the photo grid has a checkbox: tick it to select every photo taken that day,
+  untick it to unselect them. The header also shows how many of the day's photos are selected.
 
 ### Fixed
 - Photos showed as empty tiles in the grid, and the edit screen showed no photo:

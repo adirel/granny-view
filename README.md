@@ -51,7 +51,8 @@ Step-by-step guide (English and Hebrew), updating and uninstalling: [docs/INSTAL
 
 1. Plug in the SD card or connect the camera. Granny View opens by itself: it runs quietly next to the clock,
    and for memory cards it is also offered in the Windows AutoPlay pop-up ("Copy new photos — Granny View").
-2. Look at the photos. Untick the ones you don't want.
+2. Look at the photos, grouped by the day they were taken. Untick the ones you don't want, or tick/untick a
+   whole day with the box next to its date.
 3. Press **Sync**. The photos are in your Pictures folder under today's date.
 
 ## Build from source

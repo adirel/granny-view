@@ -54,8 +54,16 @@
                 <GroupStyle>
                     <GroupStyle.HeaderTemplate>
                         <DataTemplate x:DataType="photos:PhotoDayGroup">
-                            <TextBlock Text="{x:Bind views:UiFormat.DayHeader(Day)}" Style="{StaticResource BodyTextStyle}"
-                                       FontSize="20" FontWeight="SemiBold" Margin="4,12,0,4" />
+                            <!-- Tick the day to select every photo taken that day; untick to unselect them. -->
+                            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,4">
+                                <CheckBox IsChecked="{x:Bind IsAllSelected, Mode=TwoWay}" MinWidth="0" Padding="0"
+                                          VerticalAlignment="Center"
+                                          AutomationProperties.Name="{x:Bind views:UiFormat.DayHeader(Day)}" />
+                                <TextBlock Text="{x:Bind views:UiFormat.DayHeader(Day)}" Style="{StaticResource BodyTextStyle}"
+                                           FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind views:UiFormat.DayCount(SelectedCount, Count), Mode=OneWay}"
+                                           Style="{StaticResource BodyTextStyle}" Opacity="0.7" VerticalAlignment="Center" />
+                            </StackPanel>
                         </DataTemplate>
                     </GroupStyle.HeaderTemplate>
                 </GroupStyle>
