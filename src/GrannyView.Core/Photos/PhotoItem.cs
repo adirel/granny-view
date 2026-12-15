@@ -29,6 +29,12 @@ public sealed partial class PhotoItem : ObservableObject
     [ObservableProperty]
     public partial EditRecipe? Edit { get; set; }
 
+    /// <summary>How an edit is saved when the photo is synced ("Save" or "Save copy").</summary>
+    [ObservableProperty]
+    public partial EditSaveMode EditMode { get; set; } = EditSaveMode.Copy;
+
+    public bool HasEdit => Edit is { IsIdentity: false };
+
     public bool IsJpeg => PhotoFormats.IsJpeg(FileName);
 
     public PhotoKey Key => new(FileName, SizeBytes, DateTaken);
