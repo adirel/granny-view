@@ -93,4 +93,5 @@
   <data name="Home_ScanningCount" xml:space="preserve"><value>נמצאו עד עכשיו {0} תמונות</value></data>
   <data name="Edit_LoadFailed" xml:space="preserve"><value>לא הצלחנו לפתוח את התמונה הזו. אפשר לחזור ולנסות שוב.</value></data>
   <data name="Grid_DaySelected" xml:space="preserve"><value>נבחרו {0} מתוך {1}</value></data>
+  <data name="App_Version" xml:space="preserve"><value>גרסה {0}</value></data>
 </root>

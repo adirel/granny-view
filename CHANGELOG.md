@@ -6,6 +6,11 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.4-alpha] - 2026-12-15
+
+### Added
+- The version number is shown at the bottom of the home and settings screens.
+
 ## [0.1.3-alpha] - 2026-12-15
 
 ### Added
@@ -62,7 +67,8 @@ First alpha, for installing on Granny's PC and testing with her SD card and came
 - Windows AutoPlay integration: Granny View is offered when a memory card or camera is connected.
 - Self-contained, signed MSIX package with a one-click installer (Install.cmd), certificate script and install guide (English/Hebrew).
 
-[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.3-alpha...HEAD
+[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.4-alpha...HEAD
+[0.1.4-alpha]: https://github.com/adirel/granny-view/compare/v0.1.3-alpha...v0.1.4-alpha
 [0.1.3-alpha]: https://github.com/adirel/granny-view/compare/v0.1.2-alpha...v0.1.3-alpha
 [0.1.2-alpha]: https://github.com/adirel/granny-view/compare/v0.1.1-alpha...v0.1.2-alpha
 [0.1.1-alpha]: https://github.com/adirel/granny-view/compare/v0.1.0-alpha...v0.1.1-alpha

@@ -13,7 +13,11 @@ public sealed partial class SettingsPage : Page
 {
     private bool _loading;
 
-    public SettingsPage() => InitializeComponent();
+    public SettingsPage()
+    {
+        InitializeComponent();
+        VersionText.Text = AppInfo.VersionText;
+    }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
