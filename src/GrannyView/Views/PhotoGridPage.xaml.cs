@@ -102,11 +102,26 @@ public sealed partial class PhotoGridPage : Page
 
         if (_session.Thumbnails.TryGetValue(photo.Id, out var cached)) { thumb.Source = cached; return; }
         thumb.Source = null;
-        args.RegisterUpdateCallback(1, async (_, a) =>
+        var container = args.ItemContainer;
+        args.RegisterUpdateCallback(1, (_, _) => _ = ShowThumbnailAsync(container, thumb, photo));
+    }
+
+    /// <summary>
+    /// Loads a tile's thumbnail. The grid's event arguments are valid only during its callback, so after
+    /// the await the tile is checked through its container; and nothing here may throw, because an error
+    /// in a grid callback closes the app without reaching the crash log.
+    /// </summary>
+    private async Task ShowThumbnailAsync(Microsoft.UI.Xaml.Controls.Primitives.SelectorItem container, Image thumb, PhotoItem photo)
+    {
+        try
         {
             var image = await LoadThumbnailAsync(photo);
-            if (image is not null && ReferenceEquals(a.Item, photo)) thumb.Source = image;
-        });
+            if (image is not null && ReferenceEquals(container.Content, photo)) thumb.Source = image;
+        }
+        catch (Exception ex)
+        {
+            CrashLog.Write(ex);
+        }
     }
 
     private int _thumbFailures;
