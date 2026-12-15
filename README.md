@@ -64,7 +64,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ App shell: tray, start with Windows, summer theme, Hebrew/English
 - ⏳ Detect SD cards and cameras (Windows import service)
 - ✅ Remember already-copied photos
-- ⏳ Edit recipe, file naming and plural texts
+- ✅ Edit recipe, file naming and plural texts
 - ⏳ SD card folder-scan fallback
 - ⏳ Sync engine (copy, edits, cancel, card removed)
 - ⏳ Settings storage
