@@ -54,6 +54,37 @@ public sealed class FolderScanSourceTests : IDisposable
     }
 
     [Fact]
+    public async Task Thumbnail_UsesThePreviewInsideTheJpeg()
+    {
+        byte[] preview = [0xFF, 0xD8, 0xFF, 0xDB, 7, 7, 7, 0xFF, 0xD9];
+        Put(@"DCIM\100\p.jpg", JpegWithPreview(preview));
+        var source = new FolderScanSource(_root, "SD");
+        var photo = (await source.FindPhotosAsync(default)).Single();
+        using var thumb = await source.GetThumbnailAsync(photo, default);
+        Assert.NotNull(thumb);
+        using var read = thumb!.AsStreamForRead();
+        var bytes = new MemoryStream();
+        await read.CopyToAsync(bytes);
+        Assert.Equal(preview, bytes.ToArray());
+    }
+
+    /// <summary>A minimal little-endian JPEG whose Exif IFD1 points at <paramref name="preview"/>.</summary>
+    private static byte[] JpegWithPreview(byte[] preview)
+    {
+        var tiff = new List<byte>();
+        void U16(int v) => tiff.AddRange(BitConverter.GetBytes((ushort)v));
+        void U32(int v) => tiff.AddRange(BitConverter.GetBytes((uint)v));
+        tiff.AddRange("II"u8.ToArray()); U16(42); U32(8);
+        U16(0); U32(14);
+        U16(2); U16(0x0201); U16(4); U32(1); U32(14 + 2 + 24 + 4); U16(0x0202); U16(4); U32(1); U32(preview.Length); U32(0);
+        tiff.AddRange(preview);
+        var app1 = new List<byte>("Exif\0\0"u8.ToArray()); app1.AddRange(tiff);
+        var jpeg = new List<byte> { 0xFF, 0xD8, 0xFF, 0xE1, (byte)((app1.Count + 2) >> 8), (byte)((app1.Count + 2) & 0xFF) };
+        jpeg.AddRange(app1); jpeg.AddRange(new byte[] { 0xFF, 0xDA, 0, 2, 0xFF, 0xD9 });
+        return [.. jpeg];
+    }
+
+    [Fact]
     public async Task Scan_FindsPhotosOnly()
     {
         Put(@"DCIM\100\a.jpg"); Put(@"DCIM\100\b.mp4"); Put(@"DCIM\101\c.CR2");

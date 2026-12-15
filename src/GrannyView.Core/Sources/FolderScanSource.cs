@@ -46,6 +46,11 @@ public sealed class FolderScanSource : IImportSource
     {
         try
         {
+            // Fast path: the small preview the camera stored in the first kilobytes of the JPEG. Rotated
+            // (portrait) photos use Windows's thumbnail instead, which is turned the right way up.
+            var preview = await Task.Run(() => ReadPreview(photo.Id), ct);
+            if (preview is not null) return preview;
+
             var file = await StorageFile.GetFileFromPathAsync(photo.Id).AsTask(ct);
             return await file.GetThumbnailAsync(ThumbnailMode.SingleItem, 200).AsTask(ct);
         }
@@ -53,6 +58,15 @@ public sealed class FolderScanSource : IImportSource
         {
             return null;
         }
+    }
+
+    private static IRandomAccessStream? ReadPreview(string path)
+    {
+        if (!PhotoFormats.IsJpeg(path)) return null;
+        using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 64 * 1024);
+        var found = ExifThumbnail.TryRead(file);
+        if (found is null || found.Orientation != 1) return null;
+        return new MemoryStream(found.Jpeg).AsRandomAccessStream();
     }
 
     public Task ImportAsync(IReadOnlyList<PhotoItem> photos, string destinationFolder, IProgress<ImportedFile> onEach, CancellationToken ct) =>
