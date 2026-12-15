@@ -8,3 +8,11 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Project scaffold, README, CI build and destination folder naming.
+- Tray app with single instance, start with Windows and a summer theme; Hebrew/English with right-to-left.
+- Detection of SD cards and USB cameras (Windows import service), with a DCIM folder-scan fallback.
+- Import history (SQLite) so only new photos are shown; unticked photos come back next time.
+- Photo grid: newest first, grouped by shooting day, all selected, right-click Select / Unselect / Edit.
+- Live edit screen (brightness, contrast, saturation, warmth, exposure, rotate) with Discard / Save copy / Save.
+- Sync to `Pictures\yyyy-MM-dd` with a blurred progress overlay, Stop, card-removed and error handling.
+- Settings screen: save folder, language, start with Windows, auto-open, auto-sync, done message, forget history.
+- Self-contained MSIX package, certificate script and install guide (English/Hebrew).

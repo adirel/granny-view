@@ -73,7 +73,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ Blurred sync progress overlay
 - ✅ Settings screen
 - ✅ Summer polish and accessibility
-- ⏳ Installer and first release
+- 🚧 Installer and first release (package and install guide ready; release after real-device testing)
 
 ## Documentation
 
