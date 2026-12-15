@@ -1,3 +1,4 @@
+using GrannyView.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -6,7 +7,11 @@ namespace GrannyView.Views;
 /// <summary>Shown when the window is opened with no card connected.</summary>
 public sealed partial class HomePage : Page
 {
-    public HomePage() => InitializeComponent();
+    public HomePage()
+    {
+        InitializeComponent();
+        VersionText.Text = AppInfo.VersionText;
+    }
 
     /// <summary>Shows a note under the hint, e.g. "No new photos on the card" (the tray message is easy to miss).</summary>
     public void ShowStatus(string text)

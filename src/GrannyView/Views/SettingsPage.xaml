@@ -10,6 +10,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -64,5 +65,7 @@
                 </Border>
             </StackPanel>
         </ScrollViewer>
+        <TextBlock x:Name="VersionText" Grid.Row="2" HorizontalAlignment="Center"
+                   Style="{StaticResource BodyTextStyle}" FontSize="13" Opacity="0.55" />
     </Grid>
 </Page>

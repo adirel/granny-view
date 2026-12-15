@@ -34,5 +34,8 @@
                 </StackPanel>
             </Border>
         </StackPanel>
+
+        <TextBlock x:Name="VersionText" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   Margin="0,0,0,12" Style="{StaticResource BodyTextStyle}" FontSize="13" Opacity="0.55" />
     </Grid>
 </Page>
