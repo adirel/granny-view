@@ -26,14 +26,15 @@ public sealed class WindowsImportSource : IImportSource
 
     public string DisplayName => string.IsNullOrWhiteSpace(_source.DisplayName) ? _source.Model : _source.DisplayName;
 
-    public async Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct)
+    public async Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct, IProgress<int>? found = null)
     {
         try
         {
             _session?.Dispose();
             _items.Clear();
             _session = _source.CreateImportSession();
-            _found = await _session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectAll).AsTask(ct);
+            _found = await _session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectAll)
+                .AsTask(ct, new CountProgress(found));
 
             var photos = new List<PhotoItem>();
             foreach (var item in _found.FoundItems)
@@ -53,9 +54,23 @@ public sealed class WindowsImportSource : IImportSource
 
     public async Task<IRandomAccessStream?> GetThumbnailAsync(PhotoItem photo, CancellationToken ct)
     {
-        if (!_items.TryGetValue(photo.Id, out var item) || item.Thumbnail is null) return null;
-        try { return await item.Thumbnail.OpenReadAsync().AsTask(ct); }
-        catch (COMException) { return null; }
+        if (!_items.TryGetValue(photo.Id, out var item)) return null;
+        if (item.Thumbnail is null)
+        {
+            DetectionLog.Note($"{DisplayName}: no thumbnail from the device for {photo.FileName}");
+            return null;
+        }
+        // Copy into memory: the device stream may be closed or slow by the time the image decodes it.
+        using var device = await item.Thumbnail.OpenReadAsync().AsTask(ct);
+        var memory = new InMemoryRandomAccessStream();
+        await RandomAccessStream.CopyAsync(device, memory).AsTask(ct);
+        memory.Seek(0);
+        return memory;
+    }
+
+    private sealed class CountProgress(IProgress<int>? target) : IProgress<uint>
+    {
+        public void Report(uint value) => target?.Report((int)value);
     }
 
     public async Task ImportAsync(IReadOnlyList<PhotoItem> photos, string destinationFolder, IProgress<ImportedFile> onEach, CancellationToken ct)

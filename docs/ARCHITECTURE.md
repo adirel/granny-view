@@ -20,6 +20,10 @@ Two independent ways, so a card is never missed:
    when Windows starts the app are ignored (so a card left in the reader does not pop up at every boot),
    but opening the window from the Start menu or the tray looks at every connected card again.
    Detection steps are written to `detection.log`.
+3. **Which reader is used.** A card with a drive letter is read straight from its `DCIM` folder
+   (`FolderScanSource`): thumbnails come from the Windows shell, the edit preview opens the file in place
+   (read only), and the scan reports a running count. The Windows import service (`WindowsImportSource`)
+   is used only for cameras and phones that have no drive letter.
 2. **Windows AutoPlay.** The package registers as an AutoPlay handler (`Package.appxmanifest`):
    - memory cards: content event `ShowPicturesOnArrival` (a volume with a `DCIM` folder), started with `--autoplay`.
    - Cameras are **not** registered with AutoPlay: Windows rejects `windows.autoPlayDevice` for full-trust

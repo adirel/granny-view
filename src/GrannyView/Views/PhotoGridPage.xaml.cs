@@ -109,22 +109,33 @@ public sealed partial class PhotoGridPage : Page
         });
     }
 
+    private int _thumbFailures;
+
     private async Task<BitmapImage?> LoadThumbnailAsync(PhotoItem photo)
     {
         if (_session is null) return null;
         if (_session.Thumbnails.TryGetValue(photo.Id, out var cached)) return cached;
         try
         {
-            using var stream = await _session.Source.GetThumbnailAsync(photo, CancellationToken.None);
+            var stream = await _session.Source.GetThumbnailAsync(photo, CancellationToken.None);
             if (stream is null) return null;
+            // The stream is left open: the image may decode it after this method returns.
             var image = new BitmapImage { DecodePixelWidth = ThumbnailWidth, DecodePixelType = DecodePixelType.Logical };
+            image.ImageFailed += (_, e) => NoteThumbFailure(photo, e.ErrorMessage);
             await image.SetSourceAsync(stream);
             _session.Thumbnails[photo.Id] = image;
             return image;
         }
-        catch (Exception ex) when (ex is IOException or System.Runtime.InteropServices.COMException)
+        catch (Exception ex)
         {
+            NoteThumbFailure(photo, $"{ex.GetType().Name}: {ex.Message}");
             return null;
         }
+    }
+
+    /// <summary>Logs the first few thumbnail failures, so a blank grid can be diagnosed from detection.log.</summary>
+    private void NoteThumbFailure(PhotoItem photo, string reason)
+    {
+        if (++_thumbFailures <= 5) DetectionLog.Note($"thumbnail failed for {photo.FileName}: {reason}");
     }
 }

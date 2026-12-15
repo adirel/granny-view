@@ -6,6 +6,21 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.3-alpha] - 2026-12-15
+
+### Added
+- While a card is being scanned, the window shows "Looking for photos on …" with a spinner and a running
+  count of the photos found so far.
+
+### Fixed
+- Photos showed as empty tiles in the grid, and the edit screen showed no photo:
+  - a card with a drive letter (SD card in a reader) is now read straight from its `DCIM` folder, so
+    thumbnails and the edit preview come from the files themselves;
+  - camera thumbnails are copied into memory before they are shown;
+  - the edit preview uses the app's own temp folder (a real path the import service can write to) and
+    shows a message if a photo cannot be opened.
+- Thumbnail, scan and edit-preview failures are written to `detection.log`.
+
 ## [0.1.2-alpha] - 2026-12-15
 
 ### Fixed
@@ -42,7 +57,8 @@ First alpha, for installing on Granny's PC and testing with her SD card and came
 - Windows AutoPlay integration: Granny View is offered when a memory card or camera is connected.
 - Self-contained, signed MSIX package with a one-click installer (Install.cmd), certificate script and install guide (English/Hebrew).
 
-[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.2-alpha...HEAD
+[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.3-alpha...HEAD
+[0.1.3-alpha]: https://github.com/adirel/granny-view/compare/v0.1.2-alpha...v0.1.3-alpha
 [0.1.2-alpha]: https://github.com/adirel/granny-view/compare/v0.1.1-alpha...v0.1.2-alpha
 [0.1.1-alpha]: https://github.com/adirel/granny-view/compare/v0.1.0-alpha...v0.1.1-alpha
 [0.1.0-alpha]: https://github.com/adirel/granny-view/releases/tag/v0.1.0-alpha

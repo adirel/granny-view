@@ -24,7 +24,14 @@
             <TextBlock services:Loc.Key="Home_Waiting" Style="{StaticResource TitleTextStyle}" TextAlignment="Center" />
             <TextBlock services:Loc.Key="Home_Hint" Style="{StaticResource BodyTextStyle}" TextAlignment="Center" Opacity="0.75" />
             <Border x:Name="StatusCard" Style="{StaticResource CardStyle}" Visibility="Collapsed" HorizontalAlignment="Center">
-                <TextBlock x:Name="StatusText" Style="{StaticResource BodyTextStyle}" TextAlignment="Center" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <ProgressRing x:Name="ScanRing" IsActive="False" Visibility="Collapsed" Width="28" Height="28"
+                                  Foreground="{StaticResource CoralBrush}" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock x:Name="StatusText" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                        <TextBlock x:Name="StatusDetail" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" Opacity="0.75" Visibility="Collapsed" />
+                    </StackPanel>
+                </StackPanel>
             </Border>
         </StackPanel>
     </Grid>
