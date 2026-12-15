@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Granny View</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>פתח</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>הגדרות</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>יציאה</value></data>
+  <data name="Header_Settings" xml:space="preserve"><value>הגדרות</value></data>
+  <data name="Home_Waiting" xml:space="preserve"><value>חברו כרטיס או מצלמה</value></data>
+  <data name="Home_Hint" xml:space="preserve"><value>כשמחברים כרטיס זיכרון או מצלמה, התמונות החדשות יופיעו כאן מעצמן.</value></data>
+  <data name="SyncButton_One" xml:space="preserve"><value>סנכרן תמונה אחת</value></data>
+  <data name="SyncButton_Other" xml:space="preserve"><value>סנכרן {0} תמונות</value></data>
+  <data name="Menu_Select" xml:space="preserve"><value>בחר</value></data>
+  <data name="Menu_Unselect" xml:space="preserve"><value>בטל בחירה</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>ערוך</value></data>
+  <data name="Grid_SelectAll" xml:space="preserve"><value>בחר הכל</value></data>
+  <data name="Grid_UnselectAll" xml:space="preserve"><value>בטל הכל</value></data>
+  <data name="Toast_NoNewPhotos" xml:space="preserve"><value>אין תמונות חדשות ב{0}</value></data>
+  <data name="Toast_NewPhotos" xml:space="preserve"><value>{0} תמונות חדשות ב{1}. לחצו על השמש ליד השעון כדי לפתוח.</value></data>
+  <data name="Edit_Back" xml:space="preserve"><value>חזרה</value></data>
+  <data name="Edit_Brightness" xml:space="preserve"><value>בהירות</value></data>
+  <data name="Edit_Contrast" xml:space="preserve"><value>ניגודיות</value></data>
+  <data name="Edit_Saturation" xml:space="preserve"><value>רוויה</value></data>
+  <data name="Edit_Warmth" xml:space="preserve"><value>חמימות</value></data>
+  <data name="Edit_Exposure" xml:space="preserve"><value>חשיפה</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>סובב שמאלה</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>סובב ימינה</value></data>
+  <data name="Edit_Reset" xml:space="preserve"><value>איפוס</value></data>
+  <data name="Edit_Discard" xml:space="preserve"><value>בטל שינויים</value></data>
+  <data name="Edit_SaveCopy" xml:space="preserve"><value>שמור עותק</value></data>
+  <data name="Edit_Save" xml:space="preserve"><value>שמור</value></data>
+  <data name="Sync_Progress" xml:space="preserve"><value>מעתיק {0} מתוך {1}</value></data>
+  <data name="Sync_Size" xml:space="preserve"><value>{0} מתוך {1} MB</value></data>
+  <data name="Sync_TimeLeft" xml:space="preserve"><value>נותרו כ-{0} דקות</value></data>
+  <data name="Sync_TimeLeftUnderMinute" xml:space="preserve"><value>פחות מדקה</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>עצור</value></data>
+  <data name="Sync_Done_One" xml:space="preserve"><value>תמונה אחת נשמרה ☀</value></data>
+  <data name="Sync_Done_Other" xml:space="preserve"><value>{0} תמונות נשמרו ☀</value></data>
+  <data name="Sync_DoneHint" xml:space="preserve"><value>התמונות מחכות בתיקיית התמונות, בתיקייה של היום.</value></data>
+  <data name="Sync_OpenFolder" xml:space="preserve"><value>פתח תיקייה</value></data>
+  <data name="Sync_Close" xml:space="preserve"><value>סגור</value></data>
+  <data name="Sync_SourceLostTitle" xml:space="preserve"><value>הכרטיס נותק</value></data>
+  <data name="Sync_SourceLost" xml:space="preserve"><value>{0} תמונות נשמרו. חברו שוב את הכרטיס כדי להמשיך.</value></data>
+  <data name="Sync_StoppedTitle" xml:space="preserve"><value>ההעתקה נעצרה</value></data>
+  <data name="Sync_Stopped" xml:space="preserve"><value>{0} תמונות נשמרו.</value></data>
+  <data name="Sync_ProblemTitle" xml:space="preserve"><value>לא הצלחנו לשמור</value></data>
+  <data name="Sync_NoDestination" xml:space="preserve"><value>לא ניתן לשמור בתיקייה {0}. בדקו בהגדרות.</value></data>
+  <data name="Sync_Skipped" xml:space="preserve"><value>{0} תמונות לא הועתקו:</value></data>
+  <data name="Settings_SyncFolder" xml:space="preserve"><value>תיקיית שמירה</value></data>
+  <data name="Settings_Browse" xml:space="preserve"><value>שנה…</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>שפה</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>הפעל עם הדלקת המחשב</value></data>
+  <data name="Settings_AutoOpen" xml:space="preserve"><value>פתח אוטומטית כשמחברים כרטיס</value></data>
+  <data name="Settings_AutoSync" xml:space="preserve"><value>סנכרן אוטומטית בלי לשאול</value></data>
+  <data name="Settings_ShowDone" xml:space="preserve"><value>הצג הודעה בסיום</value></data>
+  <data name="Settings_ForgetHint" xml:space="preserve"><value>האפליקציה זוכרת אילו תמונות כבר הועתקו, כדי שלא יופיעו שוב.</value></data>
+  <data name="Settings_ForgetHistory" xml:space="preserve"><value>שכח תמונות שכבר הועתקו</value></data>
+  <data name="Settings_ForgetConfirm" xml:space="preserve"><value>בפעם הבאה כל התמונות בכרטיס יופיעו כחדשות. להמשיך?</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>כן</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>לא</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>משהו השתבש בקריאת הכרטיס. {0} תמונות נשמרו. נסו לחבר אותו שוב.</value></data>
+  <data name="AutoPlay_Action" xml:space="preserve"><value>העתקת תמונות חדשות</value></data>
+</root>

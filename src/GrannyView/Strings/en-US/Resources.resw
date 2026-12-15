@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Granny View</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Header_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Home_Waiting" xml:space="preserve"><value>Connect a card or camera</value></data>
+  <data name="Home_Hint" xml:space="preserve"><value>When you plug in a memory card or camera, the new photos will show up here by themselves.</value></data>
+  <data name="SyncButton_One" xml:space="preserve"><value>Sync 1 photo</value></data>
+  <data name="SyncButton_Other" xml:space="preserve"><value>Sync {0} photos</value></data>
+  <data name="Menu_Select" xml:space="preserve"><value>Select</value></data>
+  <data name="Menu_Unselect" xml:space="preserve"><value>Unselect</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Grid_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Grid_UnselectAll" xml:space="preserve"><value>Unselect all</value></data>
+  <data name="Toast_NoNewPhotos" xml:space="preserve"><value>No new photos on {0}</value></data>
+  <data name="Toast_NewPhotos" xml:space="preserve"><value>{0} new photos on {1}. Click the sun next to the clock to open.</value></data>
+  <data name="Edit_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Edit_Brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Edit_Contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Edit_Saturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Edit_Warmth" xml:space="preserve"><value>Warmth</value></data>
+  <data name="Edit_Exposure" xml:space="preserve"><value>Exposure</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="Edit_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Edit_Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="Edit_SaveCopy" xml:space="preserve"><value>Save copy</value></data>
+  <data name="Edit_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Sync_Progress" xml:space="preserve"><value>Copying {0} of {1}</value></data>
+  <data name="Sync_Size" xml:space="preserve"><value>{0} of {1} MB</value></data>
+  <data name="Sync_TimeLeft" xml:space="preserve"><value>About {0} min left</value></data>
+  <data name="Sync_TimeLeftUnderMinute" xml:space="preserve"><value>Less than a minute</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>Stop</value></data>
+  <data name="Sync_Done_One" xml:space="preserve"><value>1 photo saved ☀</value></data>
+  <data name="Sync_Done_Other" xml:space="preserve"><value>{0} photos saved ☀</value></data>
+  <data name="Sync_DoneHint" xml:space="preserve"><value>Your photos are in the Pictures folder, under today's date.</value></data>
+  <data name="Sync_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Sync_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Sync_SourceLostTitle" xml:space="preserve"><value>The card was removed</value></data>
+  <data name="Sync_SourceLost" xml:space="preserve"><value>{0} photos were saved. Plug the card back in to continue.</value></data>
+  <data name="Sync_StoppedTitle" xml:space="preserve"><value>Copying stopped</value></data>
+  <data name="Sync_Stopped" xml:space="preserve"><value>{0} photos were saved.</value></data>
+  <data name="Sync_ProblemTitle" xml:space="preserve"><value>Couldn't save</value></data>
+  <data name="Sync_NoDestination" xml:space="preserve"><value>Can't save to {0}. Please check Settings.</value></data>
+  <data name="Sync_Skipped" xml:space="preserve"><value>{0} photos couldn't be copied:</value></data>
+  <data name="Settings_SyncFolder" xml:space="preserve"><value>Save folder</value></data>
+  <data name="Settings_Browse" xml:space="preserve"><value>Change…</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Settings_AutoOpen" xml:space="preserve"><value>Open automatically when a card is connected</value></data>
+  <data name="Settings_AutoSync" xml:space="preserve"><value>Sync automatically without asking</value></data>
+  <data name="Settings_ShowDone" xml:space="preserve"><value>Show a message when done</value></data>
+  <data name="Settings_ForgetHint" xml:space="preserve"><value>The app remembers which photos were already copied, so they don't show up again.</value></data>
+  <data name="Settings_ForgetHistory" xml:space="preserve"><value>Forget already-copied photos</value></data>
+  <data name="Settings_ForgetConfirm" xml:space="preserve"><value>Next time, all photos on the card will show as new. Continue?</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Something went wrong reading the card. {0} photos were saved. Try plugging it in again.</value></data>
+  <data name="AutoPlay_Action" xml:space="preserve"><value>Copy new photos</value></data>
+</root>

@@ -1,0 +1,83 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Summer palette (design §6.9) -->
+    <Color x:Key="SandColor">#FFF6E5</Color>
+    <Color x:Key="SunColor">#FFC93C</Color>
+    <Color x:Key="CoralColor">#FF7A59</Color>
+    <Color x:Key="SeaColor">#2EC4B6</Color>
+    <Color x:Key="InkColor">#2B2B2B</Color>
+
+    <SolidColorBrush x:Key="SandBrush" Color="{StaticResource SandColor}" />
+    <SolidColorBrush x:Key="SunBrush" Color="{StaticResource SunColor}" />
+    <SolidColorBrush x:Key="CoralBrush" Color="{StaticResource CoralColor}" />
+    <SolidColorBrush x:Key="SeaBrush" Color="{StaticResource SeaColor}" />
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFDF8" />
+
+    <!-- Hover / press: every button warms up to sunny yellow, text stays ink (contrast ≥ 4.5:1) -->
+    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFD98A" />
+    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFFFC93C" />
+    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF2B2B2B" />
+    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FF2B2B2B" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF2EC4B6" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF26AFA2" />
+    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FFFF7A59" />
+    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFFF7A59" />
+
+    <x:Double x:Key="BodyFontSize">16</x:Double>
+    <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="ButtonCornerRadius">16</CornerRadius>
+
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="TitleTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+        <Setter Property="Padding" Value="24" />
+        <Setter Property="BorderBrush" Value="#22000000" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- Big coral Sync button: ≥56 px, radius 16, 20 px semibold. Ink text keeps contrast ≥4.5:1 on coral. -->
+    <Style x:Key="SyncButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="MinHeight" Value="56" />
+        <Setter Property="MinWidth" Value="280" />
+        <Setter Property="Padding" Value="32,12" />
+        <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Background" Value="{StaticResource CoralBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style x:Key="SoftButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="20,8" />
+        <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+        <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
+        <Setter Property="Background" Value="#FFFFEBC2" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    </Style>
+
+    <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    </Style>
+</ResourceDictionary>
