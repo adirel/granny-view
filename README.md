@@ -71,7 +71,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ Photo grid with day groups and selection
 - ✅ Live edit screen
 - ✅ Blurred sync progress overlay
-- ⏳ Settings screen
+- ✅ Settings screen
 - ⏳ Summer polish and accessibility
 - ⏳ Installer and first release
 

@@ -75,4 +75,16 @@
   <data name="Sync_ProblemTitle" xml:space="preserve"><value>לא הצלחנו לשמור</value></data>
   <data name="Sync_NoDestination" xml:space="preserve"><value>לא ניתן לשמור בתיקייה {0}. בדקו בהגדרות.</value></data>
   <data name="Sync_Skipped" xml:space="preserve"><value>{0} תמונות לא הועתקו:</value></data>
+  <data name="Settings_SyncFolder" xml:space="preserve"><value>תיקיית שמירה</value></data>
+  <data name="Settings_Browse" xml:space="preserve"><value>שנה…</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>שפה</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>הפעל עם הדלקת המחשב</value></data>
+  <data name="Settings_AutoOpen" xml:space="preserve"><value>פתח אוטומטית כשמחברים כרטיס</value></data>
+  <data name="Settings_AutoSync" xml:space="preserve"><value>סנכרן אוטומטית בלי לשאול</value></data>
+  <data name="Settings_ShowDone" xml:space="preserve"><value>הצג הודעה בסיום</value></data>
+  <data name="Settings_ForgetHint" xml:space="preserve"><value>האפליקציה זוכרת אילו תמונות כבר הועתקו, כדי שלא יופיעו שוב.</value></data>
+  <data name="Settings_ForgetHistory" xml:space="preserve"><value>שכח תמונות שכבר הועתקו</value></data>
+  <data name="Settings_ForgetConfirm" xml:space="preserve"><value>בפעם הבאה כל התמונות בכרטיס יופיעו כחדשות. להמשיך?</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>כן</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>לא</value></data>
 </root>

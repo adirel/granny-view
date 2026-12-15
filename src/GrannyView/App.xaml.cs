@@ -108,8 +108,17 @@ public partial class App : Application
 
     public void ShowSettings()
     {
-        // The settings page arrives in Task 12; until then open the main window.
-        ShowMainWindow();
+        var window = EnsureWindow();
+        if (window.Frame.CurrentSourcePageType != typeof(SettingsPage)) window.Frame.Navigate(typeof(SettingsPage));
+        window.BringToFront();
+    }
+
+    public void CloseSettings()
+    {
+        var frame = EnsureWindow().Frame;
+        if (frame.CanGoBack) frame.GoBack();
+        else if (CurrentSession is not null) ShowSession(CurrentSession);
+        else NavigateHome();
     }
 
     public void OpenEditor(ImportSession session, PhotoItem photo) =>
@@ -256,6 +265,10 @@ public partial class App : Application
         _window.ApplyLanguage();
         var page = _window.Frame.CurrentSourcePageType ?? typeof(HomePage);
         var param = (_window.Frame.Content as FrameworkElement)?.Tag;
+        // Drop cached pages so they are rebuilt with the new language.
+        var cacheSize = _window.Frame.CacheSize;
+        _window.Frame.CacheSize = 0;
+        _window.Frame.CacheSize = cacheSize;
         _window.Frame.Navigate(page, param);
         _window.Frame.BackStack.Clear();
     }

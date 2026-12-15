@@ -1,0 +1,68 @@
+<Page
+    x:Class="GrannyView.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:services="using:GrannyView.Services"
+    Background="{StaticResource SandBrush}"
+    KeyDown="OnKeyDown">
+
+    <Grid Padding="24,16,24,20" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Style="{StaticResource IconButtonStyle}" Click="OnBack" services:Loc.Key="Edit_Back">
+                <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" />
+            </Button>
+            <FontIcon Glyph="&#xE713;" FontSize="26" Foreground="{StaticResource CoralBrush}" />
+            <TextBlock services:Loc.Key="Header_Settings" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="16" MaxWidth="720" HorizontalAlignment="Stretch">
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock services:Loc.Key="Settings_SyncFolder" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="FolderText" Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" FlowDirection="LeftToRight" />
+                            <Button Grid.Column="1" services:Loc.Key="Settings_Browse" Style="{StaticResource SoftButtonStyle}" Click="OnBrowse" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock services:Loc.Key="Settings_Language" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="24">
+                            <RadioButton x:Name="Hebrew" Content="עברית" GroupName="Lang" FontSize="16" Checked="OnLanguageChecked" />
+                            <RadioButton x:Name="English" Content="English" GroupName="Lang" FontSize="16" Checked="OnLanguageChecked" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="4">
+                        <ToggleSwitch x:Name="StartWithWindows" services:Loc.Key="Settings_StartWithWindows" Toggled="OnToggled" />
+                        <ToggleSwitch x:Name="AutoOpen" services:Loc.Key="Settings_AutoOpen" Toggled="OnToggled" />
+                        <ToggleSwitch x:Name="AutoSync" services:Loc.Key="Settings_AutoSync" Toggled="OnToggled" />
+                        <ToggleSwitch x:Name="ShowDone" services:Loc.Key="Settings_ShowDone" Toggled="OnToggled" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock services:Loc.Key="Settings_ForgetHint" Style="{StaticResource BodyTextStyle}" Opacity="0.8" />
+                        <Button services:Loc.Key="Settings_ForgetHistory" Style="{StaticResource SoftButtonStyle}" Click="OnForget" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
