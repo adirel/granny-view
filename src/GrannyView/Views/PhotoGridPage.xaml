@@ -5,7 +5,8 @@
     xmlns:services="using:GrannyView.Services"
     xmlns:photos="using:GrannyView.Core.Photos"
     xmlns:views="using:GrannyView.Views"
-    Background="{StaticResource SandBrush}">
+    Background="{StaticResource SandBrush}"
+    NavigationCacheMode="Required">
 
     <Page.Resources>
         <CollectionViewSource x:Name="GroupedPhotos" IsSourceGrouped="True" ItemsPath="Photos" />

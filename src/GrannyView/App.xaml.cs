@@ -57,9 +57,10 @@ public partial class App : Application
     private void Launch()
     {
         _dispatcher = DispatcherQueue.GetForCurrentThread();
+        CleanPreviewFolder();
         Settings = SettingsStore.Load();
         History = new ImportHistory(AppPaths.HistoryDb);
-        Renderer = new UnavailableEditRenderer();
+        Renderer = new Win2DEditRenderer();
         Sync = new SyncService(History, Renderer, () => DateTime.Now);
 
         Localization.Apply(Settings.Language);
@@ -76,6 +77,15 @@ public partial class App : Application
 
     /// <summary>Called when a second launch is redirected to this instance.</summary>
     public void OnRedirectedActivation() => _dispatcher?.TryEnqueue(ShowMainWindow);
+
+    /// <summary>Edit previews are temporary copies; remove any left from earlier runs.</summary>
+    private static void CleanPreviewFolder()
+    {
+        try { Directory.Delete(Path.Combine(Path.GetTempPath(), "GrannyView", "preview"), recursive: true); }
+        catch (DirectoryNotFoundException) { }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
 
     // ---- Windows & navigation ---------------------------------------------------------------
 
@@ -102,9 +112,14 @@ public partial class App : Application
         ShowMainWindow();
     }
 
-    public void OpenEditor(ImportSession session, PhotoItem photo)
+    public void OpenEditor(ImportSession session, PhotoItem photo) =>
+        EnsureWindow().Frame.Navigate(typeof(EditPage), new EditPage.Args(session, photo));
+
+    public void CloseEditor(ImportSession session)
     {
-        // The edit page arrives in Task 10.
+        var frame = EnsureWindow().Frame;
+        if (frame.CanGoBack) frame.GoBack();
+        else ShowSession(session);
     }
 
     public void StartSync(ImportSession session)
@@ -242,12 +257,5 @@ public partial class App : Application
         var param = (_window.Frame.Content as FrameworkElement)?.Tag;
         _window.Frame.Navigate(page, param);
         _window.Frame.BackStack.Clear();
-    }
-
-    /// <summary>Stand-in until the Win2D renderer (Task 10): edits are reported as not applied.</summary>
-    private sealed class UnavailableEditRenderer : IEditRenderer
-    {
-        public Task RenderAsync(string sourcePath, EditRecipe recipe, string outputPath, CancellationToken ct) =>
-            throw new InvalidOperationException("Editing is not available yet.");
     }
 }

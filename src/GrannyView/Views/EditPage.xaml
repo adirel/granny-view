@@ -1,0 +1,81 @@
+<Page
+    x:Class="GrannyView.Views.EditPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:services="using:GrannyView.Services"
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    Background="{StaticResource SandBrush}"
+    KeyDown="OnKeyDown">
+
+    <Page.Resources>
+        <Style x:Key="EditSliderStyle" TargetType="Slider">
+            <Setter Property="Minimum" Value="-100" />
+            <Setter Property="Maximum" Value="100" />
+            <Setter Property="StepFrequency" Value="1" />
+            <Setter Property="Value" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource CoralBrush}" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="24,16,24,20" RowSpacing="16" ColumnSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" Grid.ColumnSpan="2">
+            <Button Style="{StaticResource IconButtonStyle}" Click="OnDiscard" services:Loc.Key="Edit_Back">
+                <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" />
+            </Button>
+            <TextBlock x:Name="FileNameText" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Live preview -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="12">
+            <Grid>
+                <canvas:CanvasControl x:Name="Preview" Draw="OnDraw" ClearColor="#FFFFFDF8" />
+                <ProgressRing x:Name="LoadingRing" IsActive="True" Width="56" Height="56" Foreground="{StaticResource CoralBrush}" />
+            </Grid>
+        </Border>
+
+        <!-- Adjustments -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}">
+            <ScrollViewer>
+                <StackPanel Spacing="10">
+                    <TextBlock services:Loc.Key="Edit_Brightness" Style="{StaticResource BodyTextStyle}" />
+                    <Slider x:Name="Brightness" Style="{StaticResource EditSliderStyle}" ValueChanged="OnSliderChanged" DoubleTapped="OnSliderDoubleTapped" />
+                    <TextBlock services:Loc.Key="Edit_Contrast" Style="{StaticResource BodyTextStyle}" />
+                    <Slider x:Name="Contrast" Style="{StaticResource EditSliderStyle}" ValueChanged="OnSliderChanged" DoubleTapped="OnSliderDoubleTapped" />
+                    <TextBlock services:Loc.Key="Edit_Saturation" Style="{StaticResource BodyTextStyle}" />
+                    <Slider x:Name="Saturation" Style="{StaticResource EditSliderStyle}" ValueChanged="OnSliderChanged" DoubleTapped="OnSliderDoubleTapped" />
+                    <TextBlock services:Loc.Key="Edit_Warmth" Style="{StaticResource BodyTextStyle}" />
+                    <Slider x:Name="Warmth" Style="{StaticResource EditSliderStyle}" ValueChanged="OnSliderChanged" DoubleTapped="OnSliderDoubleTapped" />
+                    <TextBlock services:Loc.Key="Edit_Exposure" Style="{StaticResource BodyTextStyle}" />
+                    <Slider x:Name="Exposure" Style="{StaticResource EditSliderStyle}" ValueChanged="OnSliderChanged" DoubleTapped="OnSliderDoubleTapped" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                        <Button Style="{StaticResource SoftButtonStyle}" Click="OnRotateLeft" services:Loc.Key="Edit_RotateLeft">
+                            <FontIcon Glyph="&#xE7AD;" />
+                        </Button>
+                        <Button Style="{StaticResource SoftButtonStyle}" Click="OnRotateRight" services:Loc.Key="Edit_RotateRight">
+                            <FontIcon Glyph="&#xE7AD;" RenderTransformOrigin="0.5,0.5">
+                                <FontIcon.RenderTransform><ScaleTransform ScaleX="-1" /></FontIcon.RenderTransform>
+                            </FontIcon>
+                        </Button>
+                        <Button services:Loc.Key="Edit_Reset" Style="{StaticResource SoftButtonStyle}" Click="OnReset" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
+            <Button services:Loc.Key="Edit_Discard" Style="{StaticResource SoftButtonStyle}" MinWidth="160" Click="OnDiscard" />
+            <Button x:Name="SaveCopyButton" services:Loc.Key="Edit_SaveCopy" Style="{StaticResource SoftButtonStyle}" MinWidth="160" Click="OnSaveCopy" />
+            <Button x:Name="SaveButton" services:Loc.Key="Edit_Save" Style="{StaticResource SyncButtonStyle}" MinWidth="200" Click="OnSave" />
+        </StackPanel>
+    </Grid>
+</Page>

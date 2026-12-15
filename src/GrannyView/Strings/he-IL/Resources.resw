@@ -46,4 +46,16 @@
   <data name="Grid_UnselectAll" xml:space="preserve"><value>בטל הכל</value></data>
   <data name="Toast_NoNewPhotos" xml:space="preserve"><value>אין תמונות חדשות ב{0}</value></data>
   <data name="Toast_NewPhotos" xml:space="preserve"><value>{0} תמונות חדשות ב{1}. לחצו על השמש ליד השעון כדי לפתוח.</value></data>
+  <data name="Edit_Back" xml:space="preserve"><value>חזרה</value></data>
+  <data name="Edit_Brightness" xml:space="preserve"><value>בהירות</value></data>
+  <data name="Edit_Contrast" xml:space="preserve"><value>ניגודיות</value></data>
+  <data name="Edit_Saturation" xml:space="preserve"><value>רוויה</value></data>
+  <data name="Edit_Warmth" xml:space="preserve"><value>חמימות</value></data>
+  <data name="Edit_Exposure" xml:space="preserve"><value>חשיפה</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>סובב שמאלה</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>סובב ימינה</value></data>
+  <data name="Edit_Reset" xml:space="preserve"><value>איפוס</value></data>
+  <data name="Edit_Discard" xml:space="preserve"><value>בטל שינויים</value></data>
+  <data name="Edit_SaveCopy" xml:space="preserve"><value>שמור עותק</value></data>
+  <data name="Edit_Save" xml:space="preserve"><value>שמור</value></data>
 </root>

@@ -46,4 +46,16 @@
   <data name="Grid_UnselectAll" xml:space="preserve"><value>Unselect all</value></data>
   <data name="Toast_NoNewPhotos" xml:space="preserve"><value>No new photos on {0}</value></data>
   <data name="Toast_NewPhotos" xml:space="preserve"><value>{0} new photos on {1}. Click the sun next to the clock to open.</value></data>
+  <data name="Edit_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Edit_Brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Edit_Contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Edit_Saturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Edit_Warmth" xml:space="preserve"><value>Warmth</value></data>
+  <data name="Edit_Exposure" xml:space="preserve"><value>Exposure</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="Edit_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Edit_Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="Edit_SaveCopy" xml:space="preserve"><value>Save copy</value></data>
+  <data name="Edit_Save" xml:space="preserve"><value>Save</value></data>
 </root>
