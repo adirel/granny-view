@@ -16,8 +16,10 @@ Two independent ways, so a card is never missed:
    a card or camera being plugged in and open the photo grid. Cards already inserted when the app starts
    are ignored, so a card left in the reader does not pop up at every boot.
 2. **Windows AutoPlay.** The package registers as an AutoPlay handler (`Package.appxmanifest`):
-   - memory cards: content event `ShowPicturesOnArrival` (a volume with a `DCIM` folder), started with `--autoplay`;
-   - cameras: device event `WPD\ImageSourceAutoPlay`, activation kind `Device`.
+   - memory cards: content event `ShowPicturesOnArrival` (a volume with a `DCIM` folder), started with `--autoplay`.
+   - Cameras are **not** registered with AutoPlay: Windows rejects `windows.autoPlayDevice` for full-trust
+     (desktop) apps and the whole install fails with `0x80070032`. A desktop app could only do it with a COM
+     `IHWEventHandler` (`desktop3:Device`). Cameras are found by the always-running device watcher instead.
 
    If the app was not running, it starts and looks at the connected card at once (`DeviceMonitor.StartAsync(includePresent: true)`).
    If it was running, the launch is redirected to it; when nothing is on screen for the card, it scans all
@@ -49,4 +51,4 @@ To be filled in from the real-device check (SD card in a reader, USB camera):
 - Import service works for the SD card: _pending_
 - Import service works for the camera: _pending_
 - Behavior when the card is pulled mid-import: _pending_
-- AutoPlay offers Granny View for the SD card / camera: _pending_
+- AutoPlay offers Granny View for the SD card: _pending_

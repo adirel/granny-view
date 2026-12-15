@@ -50,7 +50,7 @@ Step-by-step guide (English and Hebrew), updating and uninstalling: [docs/INSTAL
 ## How to use
 
 1. Plug in the SD card or connect the camera. Granny View opens by itself: it runs quietly next to the clock,
-   and it is also offered in the Windows AutoPlay pop-up ("Copy new photos — Granny View").
+   and for memory cards it is also offered in the Windows AutoPlay pop-up ("Copy new photos — Granny View").
 2. Look at the photos. Untick the ones you don't want.
 3. Press **Sync**. The photos are in your Pictures folder under today's date.
 
@@ -68,7 +68,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ Project scaffold, CI and destination naming
 - ✅ App shell: tray, start with Windows, summer theme, Hebrew/English
 - ✅ Detect SD cards and cameras (Windows import service)
-- ✅ Windows AutoPlay integration (memory cards and USB cameras)
+- ✅ Windows AutoPlay integration (memory cards)
 - ✅ Remember already-copied photos
 - ✅ Edit recipe, file naming and plural texts
 - ✅ SD card folder-scan fallback
