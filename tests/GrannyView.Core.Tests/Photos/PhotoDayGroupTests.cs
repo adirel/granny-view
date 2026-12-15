@@ -57,6 +57,49 @@ public class PhotoDayGroupTests
         Assert.All(july3.Photos, p => Assert.False(p.IsSelected));
     }
 
+    /// <summary>
+    /// The checkbox is bound both ways: every change it is told about is written straight back, the way
+    /// the real checkbox does. Ticking must still select the whole day.
+    /// </summary>
+    private static void BindLikeACheckBox(PhotoDayGroup day)
+    {
+        ((INotifyPropertyChanged)day).PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PhotoDayGroup.IsAllSelected)) day.IsAllSelected = day.IsAllSelected;
+        };
+    }
+
+    [Fact]
+    public void TickingABoundDayBox_SelectsTheWholeDay()
+    {
+        var (catalog, july3, _) = TwoDays();
+        catalog.UnselectAll();
+        BindLikeACheckBox(july3);
+        july3.IsAllSelected = true;
+        Assert.All(july3.Photos, p => Assert.True(p.IsSelected));
+        Assert.True(july3.IsAllSelected);
+    }
+
+    [Fact]
+    public void TickingABoundDayBox_WhenPartlySelected_SelectsTheWholeDay()
+    {
+        var (_, july3, _) = TwoDays();
+        july3.Photos[0].IsSelected = false;
+        BindLikeACheckBox(july3);
+        july3.IsAllSelected = true;
+        Assert.All(july3.Photos, p => Assert.True(p.IsSelected));
+    }
+
+    [Fact]
+    public void UntickingABoundDayBox_UnselectsTheWholeDay()
+    {
+        var (_, july3, _) = TwoDays();
+        BindLikeACheckBox(july3);
+        july3.IsAllSelected = false;
+        Assert.All(july3.Photos, p => Assert.False(p.IsSelected));
+        Assert.False(july3.IsAllSelected);
+    }
+
     [Fact]
     public void DayCounts_FollowTheTiles()
     {

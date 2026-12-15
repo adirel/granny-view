@@ -33,19 +33,37 @@ public sealed partial class PhotoDayGroup : ObservableObject
     public bool? IsAllSelected
     {
         get => SelectedCount == Count ? true : SelectedCount == 0 ? false : null;
-        set => SetAllSelected(value == true);
+        set
+        {
+            // While the whole day is changing, the checkbox may echo the half-way state back: ignore it.
+            if (_changingDay || value is null) return;
+            SetAllSelected(value.Value);
+        }
     }
+
+    private bool _changingDay;
 
     public void SetAllSelected(bool selected)
     {
-        foreach (var p in Photos) p.IsSelected = selected;
+        // Count once at the end: reporting each photo would show the checkbox a "partly selected" day
+        // half-way through, which it would write back.
+        _changingDay = true;
+        try
+        {
+            foreach (var p in Photos) p.IsSelected = selected;
+        }
+        finally
+        {
+            _changingDay = false;
+        }
+        Recount();
     }
 
     partial void OnSelectedCountChanged(int value) => OnPropertyChanged(nameof(IsAllSelected));
 
     private void OnPhotoChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(PhotoItem.IsSelected)) Recount();
+        if (e.PropertyName == nameof(PhotoItem.IsSelected) && !_changingDay) Recount();
     }
 
     private void Recount() => SelectedCount = Photos.Count(p => p.IsSelected);
