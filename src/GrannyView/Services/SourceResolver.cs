@@ -35,9 +35,9 @@ public sealed class SourceResolver
         return result;
     }
 
-    /// <summary>Hook for the DCIM folder-scan fallback (Task 6).</summary>
     private static IImportSource CreateFolderSource(DriveInfo drive) =>
-        throw new NotSupportedException("Folder scan source arrives in Task 6.");
+        new FolderScanSource(drive.RootDirectory.FullName,
+            string.IsNullOrWhiteSpace(drive.VolumeLabel) ? drive.Name.TrimEnd('\\') : drive.VolumeLabel);
 
     private static IEnumerable<DriveInfo> RemovableDrivesWithDcim() =>
         DriveInfo.GetDrives().Where(d =>

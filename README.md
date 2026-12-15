@@ -65,7 +65,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ⏳ Detect SD cards and cameras (Windows import service)
 - ✅ Remember already-copied photos
 - ✅ Edit recipe, file naming and plural texts
-- ⏳ SD card folder-scan fallback
+- ✅ SD card folder-scan fallback
 - ⏳ Sync engine (copy, edits, cancel, card removed)
 - ⏳ Settings storage
 - ⏳ Photo grid with day groups and selection
