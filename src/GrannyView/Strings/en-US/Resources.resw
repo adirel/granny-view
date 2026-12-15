@@ -58,4 +58,21 @@
   <data name="Edit_Discard" xml:space="preserve"><value>Discard</value></data>
   <data name="Edit_SaveCopy" xml:space="preserve"><value>Save copy</value></data>
   <data name="Edit_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Sync_Progress" xml:space="preserve"><value>Copying {0} of {1}</value></data>
+  <data name="Sync_Size" xml:space="preserve"><value>{0} of {1} MB</value></data>
+  <data name="Sync_TimeLeft" xml:space="preserve"><value>About {0} min left</value></data>
+  <data name="Sync_TimeLeftUnderMinute" xml:space="preserve"><value>Less than a minute</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>Stop</value></data>
+  <data name="Sync_Done_One" xml:space="preserve"><value>1 photo saved ☀</value></data>
+  <data name="Sync_Done_Other" xml:space="preserve"><value>{0} photos saved ☀</value></data>
+  <data name="Sync_DoneHint" xml:space="preserve"><value>Your photos are in the Pictures folder, under today's date.</value></data>
+  <data name="Sync_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Sync_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Sync_SourceLostTitle" xml:space="preserve"><value>The card was removed</value></data>
+  <data name="Sync_SourceLost" xml:space="preserve"><value>{0} photos were saved. Plug the card back in to continue.</value></data>
+  <data name="Sync_StoppedTitle" xml:space="preserve"><value>Copying stopped</value></data>
+  <data name="Sync_Stopped" xml:space="preserve"><value>{0} photos were saved.</value></data>
+  <data name="Sync_ProblemTitle" xml:space="preserve"><value>Couldn't save</value></data>
+  <data name="Sync_NoDestination" xml:space="preserve"><value>Can't save to {0}. Please check Settings.</value></data>
+  <data name="Sync_Skipped" xml:space="preserve"><value>{0} photos couldn't be copied:</value></data>
 </root>

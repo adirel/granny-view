@@ -58,4 +58,21 @@
   <data name="Edit_Discard" xml:space="preserve"><value>בטל שינויים</value></data>
   <data name="Edit_SaveCopy" xml:space="preserve"><value>שמור עותק</value></data>
   <data name="Edit_Save" xml:space="preserve"><value>שמור</value></data>
+  <data name="Sync_Progress" xml:space="preserve"><value>מעתיק {0} מתוך {1}</value></data>
+  <data name="Sync_Size" xml:space="preserve"><value>{0} מתוך {1} MB</value></data>
+  <data name="Sync_TimeLeft" xml:space="preserve"><value>נותרו כ-{0} דקות</value></data>
+  <data name="Sync_TimeLeftUnderMinute" xml:space="preserve"><value>פחות מדקה</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>עצור</value></data>
+  <data name="Sync_Done_One" xml:space="preserve"><value>תמונה אחת נשמרה ☀</value></data>
+  <data name="Sync_Done_Other" xml:space="preserve"><value>{0} תמונות נשמרו ☀</value></data>
+  <data name="Sync_DoneHint" xml:space="preserve"><value>התמונות מחכות בתיקיית התמונות, בתיקייה של היום.</value></data>
+  <data name="Sync_OpenFolder" xml:space="preserve"><value>פתח תיקייה</value></data>
+  <data name="Sync_Close" xml:space="preserve"><value>סגור</value></data>
+  <data name="Sync_SourceLostTitle" xml:space="preserve"><value>הכרטיס נותק</value></data>
+  <data name="Sync_SourceLost" xml:space="preserve"><value>{0} תמונות נשמרו. חברו שוב את הכרטיס כדי להמשיך.</value></data>
+  <data name="Sync_StoppedTitle" xml:space="preserve"><value>ההעתקה נעצרה</value></data>
+  <data name="Sync_Stopped" xml:space="preserve"><value>{0} תמונות נשמרו.</value></data>
+  <data name="Sync_ProblemTitle" xml:space="preserve"><value>לא הצלחנו לשמור</value></data>
+  <data name="Sync_NoDestination" xml:space="preserve"><value>לא ניתן לשמור בתיקייה {0}. בדקו בהגדרות.</value></data>
+  <data name="Sync_Skipped" xml:space="preserve"><value>{0} תמונות לא הועתקו:</value></data>
 </root>

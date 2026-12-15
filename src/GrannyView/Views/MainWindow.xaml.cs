@@ -25,6 +25,8 @@ public sealed partial class MainWindow : Window
 
     public Microsoft.UI.Xaml.Controls.Frame Frame => RootFrame;
 
+    public SyncOverlay Overlay => SyncLayer;
+
     /// <summary>Title and right-to-left follow the current language.</summary>
     public void ApplyLanguage()
     {

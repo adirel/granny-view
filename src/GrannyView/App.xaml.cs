@@ -102,7 +102,7 @@ public partial class App : Application
     public void ShowMainWindow()
     {
         var window = EnsureWindow();
-        if (CurrentSession is null && _waiting.Count > 0) ShowSession(_waiting.Dequeue());
+        if (CurrentSession is null && _waiting.Count > 0 && !window.Overlay.IsRunning) ShowSession(_waiting.Dequeue());
         window.BringToFront();
     }
 
@@ -122,9 +122,10 @@ public partial class App : Application
         else ShowSession(session);
     }
 
-    public void StartSync(ImportSession session)
+    public async void StartSync(ImportSession session)
     {
-        // The sync overlay arrives in Task 11.
+        try { await EnsureWindow().Overlay.RunAsync(session); }
+        catch (Exception ex) { CrashLog.Write(ex); }
     }
 
     private void NavigateHome()

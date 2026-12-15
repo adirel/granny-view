@@ -1,0 +1,60 @@
+<UserControl
+    x:Class="GrannyView.Views.SyncOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:services="using:GrannyView.Services"
+    xmlns:views="using:GrannyView.Views"
+    Visibility="Collapsed">
+
+    <Grid>
+        <!-- Blur the screen behind, then a warm sand tint -->
+        <Rectangle>
+            <Rectangle.Fill><views:BackdropBlurBrush BlurAmount="20" /></Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Fill="#99FFF6E5" />
+
+        <Border Style="{StaticResource CardStyle}" Width="520" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32">
+            <Grid>
+                <!-- While copying -->
+                <StackPanel x:Name="RunningPanel" Spacing="16">
+                    <Image Source="ms-appx:///Assets/Sun.png" Width="72" Height="72" />
+                    <TextBlock x:Name="CountText" Style="{StaticResource TitleTextStyle}" TextAlignment="Center" />
+                    <Grid Height="18" CornerRadius="9" Background="#FFFFE7B8">
+                        <ProgressBar x:Name="Bar" Minimum="0" Maximum="1" Height="18" CornerRadius="9"
+                                     Foreground="{StaticResource CoralBrush}" Background="Transparent" />
+                    </Grid>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="64" Height="64" CornerRadius="8" Background="#FFFFE7B8">
+                            <Image x:Name="CurrentThumb" Stretch="UniformToFill" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock x:Name="CurrentName" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="SizeText" Style="{StaticResource BodyTextStyle}" Opacity="0.75" />
+                            <TextBlock x:Name="TimeText" Style="{StaticResource BodyTextStyle}" Opacity="0.75" />
+                        </StackPanel>
+                    </Grid>
+                    <Button x:Name="StopButton" services:Loc.Key="Sync_Cancel" Style="{StaticResource SoftButtonStyle}"
+                            HorizontalAlignment="Center" MinWidth="140" Click="OnStop" />
+                </StackPanel>
+
+                <!-- When finished -->
+                <StackPanel x:Name="DonePanel" Spacing="16" Visibility="Collapsed">
+                    <Image Source="ms-appx:///Assets/Sun.png" Width="88" Height="88" />
+                    <TextBlock x:Name="DoneTitle" Style="{StaticResource TitleTextStyle}" TextAlignment="Center" />
+                    <TextBlock x:Name="DoneMessage" Style="{StaticResource BodyTextStyle}" TextAlignment="Center" />
+                    <ScrollViewer x:Name="SkippedScroll" MaxHeight="140" Visibility="Collapsed">
+                        <TextBlock x:Name="SkippedList" Style="{StaticResource BodyTextStyle}" Opacity="0.8" />
+                    </ScrollViewer>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+                        <Button x:Name="OpenFolderButton" services:Loc.Key="Sync_OpenFolder" Style="{StaticResource SoftButtonStyle}" MinWidth="160" Click="OnOpenFolder" />
+                        <Button services:Loc.Key="Sync_Close" Style="{StaticResource SyncButtonStyle}" MinWidth="160" Click="OnClose" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
