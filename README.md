@@ -68,7 +68,7 @@ dotnet test tests/GrannyView.Core.Tests
 - ✅ SD card folder-scan fallback
 - ✅ Sync engine (copy, edits, cancel, card removed)
 - ✅ Settings storage
-- ⏳ Photo grid with day groups and selection
+- ✅ Photo grid with day groups and selection
 - ⏳ Live edit screen
 - ⏳ Blurred sync progress overlay
 - ⏳ Settings screen

@@ -1,4 +1,10 @@
 using CommunityToolkit.Mvvm.Input;
+using GrannyView.Core.Editing;
+using GrannyView.Core.History;
+using GrannyView.Core.Photos;
+using GrannyView.Core.Settings;
+using GrannyView.Core.Sources;
+using GrannyView.Core.Sync;
 using GrannyView.Services;
 using GrannyView.Views;
 using H.NotifyIcon;
@@ -15,6 +21,8 @@ public partial class App : Application
     private MainWindow? _window;
     private TaskbarIcon? _tray;
     private DispatcherQueue? _dispatcher;
+    private DeviceMonitor? _devices;
+    private readonly Queue<ImportSession> _waiting = new();
 
     public App()
     {
@@ -29,7 +37,16 @@ public partial class App : Application
 
     public LocalizationService Localization { get; } = new();
     public StartupService Startup { get; } = new();
+    public SettingsService SettingsStore { get; } = new(AppPaths.SettingsJson, () => AppPaths.Pictures,
+        () => Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() ?? "he-IL");
+    public AppSettings Settings { get; private set; } = null!;
+    public ImportHistory History { get; private set; } = null!;
+    public IEditRenderer Renderer { get; private set; } = null!;
+    public SyncService Sync { get; private set; } = null!;
     public bool IsExiting { get; private set; }
+
+    /// <summary>The card currently shown in the grid, if any.</summary>
+    public ImportSession? CurrentSession { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -40,9 +57,18 @@ public partial class App : Application
     private void Launch()
     {
         _dispatcher = DispatcherQueue.GetForCurrentThread();
-        Localization.Apply("he");
+        Settings = SettingsStore.Load();
+        History = new ImportHistory(AppPaths.HistoryDb);
+        Renderer = new UnavailableEditRenderer();
+        Sync = new SyncService(History, Renderer, () => DateTime.Now);
+
+        Localization.Apply(Settings.Language);
         Localization.LanguageChanged += (_, _) => RebuildUi();
         CreateTray();
+
+        _devices = new DeviceMonitor(new SourceResolver(), _dispatcher);
+        _devices.SourcesArrived += async (_, sources) => await OnSourcesArrivedAsync(sources);
+        _ = _devices.StartAsync();
 
         var kind = AppInstance.GetCurrent().GetActivatedEventArgs().Kind;
         if (kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
@@ -51,17 +77,24 @@ public partial class App : Application
     /// <summary>Called when a second launch is redirected to this instance.</summary>
     public void OnRedirectedActivation() => _dispatcher?.TryEnqueue(ShowMainWindow);
 
+    // ---- Windows & navigation ---------------------------------------------------------------
+
     public MainWindow EnsureWindow()
     {
         if (_window is null)
         {
             _window = new MainWindow();
-            _window.Frame.Navigate(typeof(HomePage));
+            NavigateHome();
         }
         return _window;
     }
 
-    public void ShowMainWindow() => EnsureWindow().BringToFront();
+    public void ShowMainWindow()
+    {
+        var window = EnsureWindow();
+        if (CurrentSession is null && _waiting.Count > 0) ShowSession(_waiting.Dequeue());
+        window.BringToFront();
+    }
 
     public void ShowSettings()
     {
@@ -69,14 +102,112 @@ public partial class App : Application
         ShowMainWindow();
     }
 
+    public void OpenEditor(ImportSession session, PhotoItem photo)
+    {
+        // The edit page arrives in Task 10.
+    }
+
+    public void StartSync(ImportSession session)
+    {
+        // The sync overlay arrives in Task 11.
+    }
+
+    private void NavigateHome()
+    {
+        _window!.Frame.Navigate(typeof(HomePage));
+        _window.Frame.BackStack.Clear();
+    }
+
+    private void ShowSession(ImportSession session)
+    {
+        CurrentSession = session;
+        EnsureWindow().Frame.Navigate(typeof(PhotoGridPage), session);
+        _window!.Frame.BackStack.Clear();
+    }
+
+    /// <summary>After a sync (or when a card is done): show the next waiting card, or go home and hide.</summary>
+    public void FinishSession()
+    {
+        CurrentSession = null;
+        if (_waiting.Count > 0) { ShowSession(_waiting.Dequeue()); return; }
+        if (_window is null) return;
+        NavigateHome();
+        _window.AppWindow.Hide();
+    }
+
+    // ---- Card / camera arrival (design §6.2) -----------------------------------------------
+
+    private async Task OnSourcesArrivedAsync(IReadOnlyList<IImportSource> sources)
+    {
+        foreach (var source in sources)
+        {
+            IReadOnlyList<PhotoItem> fresh;
+            try
+            {
+                fresh = Sync.OnlyNew(await source.FindPhotosAsync(CancellationToken.None));
+            }
+            catch (SourceDisconnectedException) { continue; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
+            {
+                CrashLog.Write(ex);
+                continue;
+            }
+
+            if (fresh.Count == 0)
+            {
+                ShowTrayMessage(Localization.Get("App_Title"), Localization.Format("Toast_NoNewPhotos", source.DisplayName));
+                continue;
+            }
+
+            var session = new ImportSession(source, new PhotoCatalog(fresh));
+            if (Settings.AutoSync)
+            {
+                Enqueue(session);
+                ShowMainWindow();
+                StartSync(session);
+            }
+            else if (Settings.AutoOpenOnConnect)
+            {
+                Enqueue(session);
+                ShowMainWindow();
+            }
+            else
+            {
+                _waiting.Enqueue(session);
+                ShowTrayMessage(Localization.Get("App_Title"),
+                    Localization.Format("Toast_NewPhotos", fresh.Count, source.DisplayName));
+            }
+        }
+    }
+
+    private void Enqueue(ImportSession session)
+    {
+        if (CurrentSession is null) ShowSession(session);
+        else _waiting.Enqueue(session);
+    }
+
+    // ---- Settings ---------------------------------------------------------------------------
+
+    public void UpdateSettings(AppSettings updated)
+    {
+        var languageChanged = updated.Language != Settings.Language;
+        Settings = updated;
+        SettingsStore.Save(updated);
+        if (languageChanged) Localization.Apply(updated.Language);
+    }
+
+    // ---- Tray -------------------------------------------------------------------------------
+
     public void ShowTrayMessage(string title, string message) => _tray?.ShowNotification(title, message);
 
     public void ExitApp()
     {
         IsExiting = true;
+        _devices?.Dispose();
         _tray?.Dispose();
         _window?.Close();
-        base.Exit();
+        History?.Dispose();
+        Exit();
     }
 
     private void CreateTray()
@@ -111,5 +242,12 @@ public partial class App : Application
         var param = (_window.Frame.Content as FrameworkElement)?.Tag;
         _window.Frame.Navigate(page, param);
         _window.Frame.BackStack.Clear();
+    }
+
+    /// <summary>Stand-in until the Win2D renderer (Task 10): edits are reported as not applied.</summary>
+    private sealed class UnavailableEditRenderer : IEditRenderer
+    {
+        public Task RenderAsync(string sourcePath, EditRecipe recipe, string outputPath, CancellationToken ct) =>
+            throw new InvalidOperationException("Editing is not available yet.");
     }
 }

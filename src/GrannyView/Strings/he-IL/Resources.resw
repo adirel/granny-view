@@ -37,4 +37,13 @@
   <data name="Header_Settings" xml:space="preserve"><value>הגדרות</value></data>
   <data name="Home_Waiting" xml:space="preserve"><value>חברו כרטיס או מצלמה</value></data>
   <data name="Home_Hint" xml:space="preserve"><value>כשמחברים כרטיס זיכרון או מצלמה, התמונות החדשות יופיעו כאן מעצמן.</value></data>
+  <data name="SyncButton_One" xml:space="preserve"><value>סנכרן תמונה אחת</value></data>
+  <data name="SyncButton_Other" xml:space="preserve"><value>סנכרן {0} תמונות</value></data>
+  <data name="Menu_Select" xml:space="preserve"><value>בחר</value></data>
+  <data name="Menu_Unselect" xml:space="preserve"><value>בטל בחירה</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>ערוך</value></data>
+  <data name="Grid_SelectAll" xml:space="preserve"><value>בחר הכל</value></data>
+  <data name="Grid_UnselectAll" xml:space="preserve"><value>בטל הכל</value></data>
+  <data name="Toast_NoNewPhotos" xml:space="preserve"><value>אין תמונות חדשות ב{0}</value></data>
+  <data name="Toast_NewPhotos" xml:space="preserve"><value>{0} תמונות חדשות ב{1}. לחצו על השמש ליד השעון כדי לפתוח.</value></data>
 </root>
