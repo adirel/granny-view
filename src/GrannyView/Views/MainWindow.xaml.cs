@@ -44,6 +44,8 @@ public sealed partial class MainWindow : Window
             area.Y + (area.Height - AppWindow.Size.Height) / 2));
     }
 
+    public bool IsShown => AppWindow.IsVisible;
+
     public void BringToFront()
     {
         AppWindow.Show();

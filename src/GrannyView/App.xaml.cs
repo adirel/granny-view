@@ -72,20 +72,25 @@ public partial class App : Application
 
         _devices = new DeviceMonitor(new SourceResolver(), _dispatcher);
         _devices.SourcesArrived += async (_, sources) => await OnSourcesArrivedAsync(sources);
-        // Launched by AutoPlay: the card is already in, so look at it right away instead of ignoring it.
-        _ = _devices.StartAsync(includePresent: byAutoPlay);
+        // Started by Windows at sign-in: a card left in the reader is ignored. Opened by the user or by
+        // AutoPlay: the card may already be in, so look at it right away.
+        _ = _devices.StartAsync(includePresent: byAutoPlay || activation.Kind != ExtendedActivationKind.StartupTask);
 
         if (activation.Kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
     }
 
     /// <summary>Called when a second launch (Start menu, AutoPlay) is redirected to this instance.</summary>
-    public void OnRedirectedActivation(AppActivationArguments args) => _dispatcher?.TryEnqueue(() =>
+    public void OnRedirectedActivation(AppActivationArguments args) => _dispatcher?.TryEnqueue(OpenByUser);
+
+    /// <summary>
+    /// The user (Start menu, tray, AutoPlay) asked for the window. If nothing is on screen, look at every
+    /// connected card again: it may have been in the PC since start-up, or a plug-in event was missed.
+    /// </summary>
+    public void OpenByUser()
     {
         ShowMainWindow();
-        // Usually the running app has already seen the card; if nothing is on screen for it, look again.
-        if (AutoPlay.IsAutoPlay(args))
-            _devices?.RescanAll(() => CurrentSession is null && _waiting.Count == 0 && !(_window?.Overlay.IsRunning ?? false));
-    });
+        _devices?.RescanAll(() => CurrentSession is null && _waiting.Count == 0 && !(_window?.Overlay.IsRunning ?? false));
+    }
 
     /// <summary>Edit previews are temporary copies; remove any left from earlier runs.</summary>
     private static void CleanPreviewFolder()
@@ -194,9 +199,13 @@ public partial class App : Application
                 continue;
             }
 
+            DetectionLog.Note($"{source.DisplayName}: {fresh.Count} new photos");
             if (fresh.Count == 0)
             {
-                ShowTrayMessage(Localization.Get("App_Title"), Localization.Format("Toast_NoNewPhotos", source.DisplayName));
+                var text = Localization.Format("Toast_NoNewPhotos", source.DisplayName);
+                // If the window is open on the home screen, say it there too: the tray message is easy to miss.
+                if (_window is { IsShown: true } && _window.Frame.Content is HomePage home) home.ShowStatus(text);
+                else ShowTrayMessage(Localization.Get("App_Title"), text);
                 continue;
             }
 
@@ -256,7 +265,7 @@ public partial class App : Application
     {
         _tray?.Dispose();
         var menu = new MenuFlyout();
-        menu.Items.Add(new MenuFlyoutItem { Text = Localization.Get("Tray_Open"), Command = new RelayCommand(ShowMainWindow) });
+        menu.Items.Add(new MenuFlyoutItem { Text = Localization.Get("Tray_Open"), Command = new RelayCommand(OpenByUser) });
         menu.Items.Add(new MenuFlyoutItem { Text = Localization.Get("Tray_Settings"), Command = new RelayCommand(ShowSettings) });
         menu.Items.Add(new MenuFlyoutSeparator());
         menu.Items.Add(new MenuFlyoutItem { Text = Localization.Get("Tray_Exit"), Command = new RelayCommand(ExitApp) });
@@ -268,7 +277,7 @@ public partial class App : Application
             ContextMenuMode = ContextMenuMode.SecondWindow,
             ContextFlyout = menu,
             NoLeftClickDelay = true,
-            LeftClickCommand = new RelayCommand(ShowMainWindow),
+            LeftClickCommand = new RelayCommand(OpenByUser),
         };
         _tray.ForceCreate();
     }
