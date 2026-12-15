@@ -14,8 +14,7 @@ Requires Windows 10 (version 2004 or later) or Windows 11, 64-bit. Nothing else 
    Right-click the sun → **Settings** to check the save folder and language.
 4. **Check that it starts with Windows.** **Task Manager → Startup apps**: *Granny View* should be **Enabled**.
 5. **Set up AutoPlay (recommended).** **Settings → Bluetooth & devices → AutoPlay**: make sure
-   *Use AutoPlay for all media and devices* is on, and set **Memory card** (and the camera, once it has been
-   connected once) to **Copy new photos (Granny View)**.
+   *Use AutoPlay for all media and devices* is on, and set **Memory card** to **Copy new photos (Granny View)**.
 6. **Test it.** Plug in the SD card or connect the camera. The window should open by itself with the new photos.
 
 ### Manual install (if Install.cmd does not work)
@@ -27,8 +26,9 @@ Requires Windows 10 (version 2004 or later) or Windows 11, 64-bit. Nothing else 
 ## How Granny View opens by itself
 
 - It starts hidden with Windows and watches for cards and cameras, so it opens on its own when one is plugged in.
-- It is also registered with **Windows AutoPlay**, so it is offered in the pop-up that appears when a
-  memory card or camera is connected. If the app was closed (Exit from the sun menu), AutoPlay starts it again.
+- It is also registered with **Windows AutoPlay** for memory cards, so it is offered in the pop-up that appears
+  when a card is inserted. If the app was closed (Exit from the sun menu), AutoPlay starts it again.
+  (Cameras are found by the running app only: Windows does not let this kind of app register for camera AutoPlay.)
 
 ## Updating
 
@@ -64,8 +64,7 @@ Errors are written to `%LocalAppData%\GrannyView\crash.log`. Send that file alon
    קליק ימני על השמש ← **הגדרות** כדי לבדוק את תיקיית השמירה ואת השפה.
 4. **לבדוק שהיא עולה עם המחשב.** **מנהל המשימות ← אפליקציות הפעלה**: *Granny View* צריכה להיות **מופעלת**.
 5. **להגדיר הפעלה אוטומטית (AutoPlay, מומלץ).** **הגדרות ← Bluetooth ומכשירים ← הפעלה אוטומטית**:
-   לוודא ש*השתמש בהפעלה אוטומטית לכל המדיה וההתקנים* מופעל, ולבחור ב**כרטיס זיכרון**
-   (ובמצלמה, אחרי שחוברה פעם אחת) את **העתקת תמונות חדשות (Granny View)**.
+   לוודא ש*השתמש בהפעלה אוטומטית לכל המדיה וההתקנים* מופעל, ולבחור ב**כרטיס זיכרון** את **העתקת תמונות חדשות (Granny View)**.
 6. **לנסות.** מחברים את כרטיס ה-SD או את המצלמה. החלון אמור להיפתח לבד עם התמונות החדשות.
 
 ### התקנה ידנית (אם Install.cmd לא עובד)
@@ -77,8 +76,9 @@ Errors are written to `%LocalAppData%\GrannyView\crash.log`. Send that file alon
 ## איך Granny View נפתחת לבד
 
 - היא עולה ברקע עם Windows ומחכה לכרטיס או למצלמה, ונפתחת לבד כשמחברים אחד מהם.
-- היא רשומה גם ב**הפעלה האוטומטית של Windows (AutoPlay)**, ולכן מופיעה בחלונית שקופצת כשמחברים
-  כרטיס זיכרון או מצלמה. אם האפליקציה נסגרה (יציאה מתפריט השמש), AutoPlay מפעיל אותה מחדש.
+- היא רשומה גם ב**הפעלה האוטומטית של Windows (AutoPlay)** לכרטיסי זיכרון, ולכן מופיעה בחלונית שקופצת
+  כשמכניסים כרטיס. אם האפליקציה נסגרה (יציאה מתפריט השמש), AutoPlay מפעיל אותה מחדש.
+  (מצלמה מזוהה רק כשהאפליקציה רצה: Windows לא מאפשר לאפליקציה מהסוג הזה להירשם ל-AutoPlay של מצלמות.)
 
 ## עדכון
 

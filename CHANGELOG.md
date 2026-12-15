@@ -6,6 +6,13 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1-alpha] - 2026-12-15
+
+### Fixed
+- Installation failed with `0x80073CF6` / `0x80070032`: Windows does not support camera AutoPlay
+  (`windows.autoPlayDevice`) for desktop apps. Removed it; AutoPlay for memory cards stays, and cameras
+  are still detected by the running app.
+
 ## [0.1.0-alpha] - 2026-12-15
 
 First alpha, for installing on Granny's PC and testing with her SD card and camera.
@@ -22,5 +29,6 @@ First alpha, for installing on Granny's PC and testing with her SD card and came
 - Windows AutoPlay integration: Granny View is offered when a memory card or camera is connected.
 - Self-contained, signed MSIX package with a one-click installer (Install.cmd), certificate script and install guide (English/Hebrew).
 
-[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.0-alpha...HEAD
+[Unreleased]: https://github.com/adirel/granny-view/compare/v0.1.1-alpha...HEAD
+[0.1.1-alpha]: https://github.com/adirel/granny-view/compare/v0.1.0-alpha...v0.1.1-alpha
 [0.1.0-alpha]: https://github.com/adirel/granny-view/releases/tag/v0.1.0-alpha

@@ -8,7 +8,7 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap5 desktop desktop3 rescap">
 
-  <Identity Name="GrannyView" Publisher="CN=adirel" Version="0.1.0.0" />
+  <Identity Name="GrannyView" Publisher="CN=adirel" Version="0.1.1.0" />
 
   <Properties>
     <DisplayName>Granny View</DisplayName>
@@ -49,12 +49,6 @@
             </desktop3:InvokeAction>
           </desktop3:AutoPlayHandler>
         </desktop3:Extension>
-        <!-- AutoPlay: offer "Granny View" when a camera is connected by USB. -->
-        <uap:Extension Category="windows.autoPlayDevice">
-          <uap:AutoPlayDevice>
-            <uap:LaunchAction Verb="import" ActionDisplayName="ms-resource:AutoPlay_Action" DeviceEvent="WPD\ImageSourceAutoPlay" />
-          </uap:AutoPlayDevice>
-        </uap:Extension>
       </Extensions>
     </Application>
   </Applications>
