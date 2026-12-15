@@ -1,0 +1,126 @@
+using System.Runtime.InteropServices;
+using GrannyView.Core.Naming;
+using GrannyView.Core.Photos;
+using GrannyView.Core.Sources;
+using GrannyView.Core.Sync;
+using Windows.Media.Import;
+using Windows.Storage;
+using Windows.Storage.Streams;
+
+namespace GrannyView.Services;
+
+/// <summary>An SD card, camera or phone read through the Windows photo-import service (design §6.2).</summary>
+public sealed class WindowsImportSource : IImportSource
+{
+    // Device-gone HRESULTs: ERROR_DEVICE_NOT_CONNECTED, ERROR_NOT_READY, ERROR_GEN_FAILURE.
+    private static readonly int[] DeviceGone = [unchecked((int)0x8007048F), unchecked((int)0x80070015), unchecked((int)0x8007001F)];
+
+    private readonly PhotoImportSource _source;
+    private readonly Dictionary<string, PhotoImportItem> _items = new();
+    private PhotoImportSession? _session;
+    private PhotoImportFindItemsResult? _found;
+
+    public WindowsImportSource(PhotoImportSource source) => _source = source;
+
+    public string Id => _source.Id;
+
+    public string DisplayName => string.IsNullOrWhiteSpace(_source.DisplayName) ? _source.Model : _source.DisplayName;
+
+    public async Task<IReadOnlyList<PhotoItem>> FindPhotosAsync(CancellationToken ct)
+    {
+        try
+        {
+            _session?.Dispose();
+            _items.Clear();
+            _session = _source.CreateImportSession();
+            _found = await _session.FindItemsAsync(PhotoImportContentTypeFilter.OnlyImages, PhotoImportItemSelectionMode.SelectAll).AsTask(ct);
+
+            var photos = new List<PhotoItem>();
+            foreach (var item in _found.FoundItems)
+            {
+                if (!PhotoFormats.IsPhoto(item.Name)) continue;
+                var id = item.ItemKey.ToString();
+                _items[id] = item;
+                photos.Add(new PhotoItem(id, item.Name, (long)item.SizeInBytes, item.Date.LocalDateTime, DisplayName));
+            }
+            return photos;
+        }
+        catch (COMException ex) when (DeviceGone.Contains(ex.HResult))
+        {
+            throw new SourceDisconnectedException(DisplayName, ex);
+        }
+    }
+
+    public async Task<IRandomAccessStream?> GetThumbnailAsync(PhotoItem photo, CancellationToken ct)
+    {
+        if (!_items.TryGetValue(photo.Id, out var item) || item.Thumbnail is null) return null;
+        try { return await item.Thumbnail.OpenReadAsync().AsTask(ct); }
+        catch (COMException) { return null; }
+    }
+
+    public async Task ImportAsync(IReadOnlyList<PhotoItem> photos, string destinationFolder, IProgress<ImportedFile> onEach, CancellationToken ct)
+    {
+        if (_session is null || _found is null) throw new InvalidOperationException("FindPhotosAsync must run first.");
+
+        // Windows names imported files itself; import into a private staging folder inside the day
+        // folder and then move each file next to it under a name that never overwrites (spec §6.6).
+        var staging = Path.Combine(destinationFolder, ".granny-import-" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(staging);
+        var reported = new HashSet<string>();
+        var byKey = photos.ToDictionary(p => p.Id);
+
+        try
+        {
+            _found.SelectNone();
+            foreach (var p in photos)
+                if (_items.TryGetValue(p.Id, out var item)) item.IsSelected = true;
+
+            _session.DestinationFolder = await StorageFolder.GetFolderFromPathAsync(staging).AsTask(ct);
+            _session.SubfolderCreationMode = PhotoImportSubfolderCreationMode.DoNotCreateSubfolders;
+            _session.DestinationFileNamePrefix = "";
+
+            void OnImported(PhotoImportFindItemsResult _, PhotoImportItemImportedEventArgs e)
+            {
+                var id = e.ImportedItem.ItemKey.ToString();
+                if (!byKey.TryGetValue(id, out var photo)) return;
+                reported.Add(id);
+                onEach.Report(MoveOut(photo, staging, destinationFolder, e.ImportedItem.ImportedFileNames));
+            }
+
+            _found.ItemImported += OnImported;
+            try
+            {
+                await _found.ImportItemsAsync().AsTask(ct);
+            }
+            catch (COMException ex) when (DeviceGone.Contains(ex.HResult))
+            {
+                throw new SourceDisconnectedException(DisplayName, ex);
+            }
+            finally
+            {
+                _found.ItemImported -= OnImported;
+            }
+
+            foreach (var p in photos)
+                if (!reported.Contains(p.Id)) onEach.Report(new ImportedFile(p, null, "not imported"));
+        }
+        finally
+        {
+            try { Directory.Delete(staging, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    private static ImportedFile MoveOut(PhotoItem photo, string staging, string destinationFolder, IReadOnlyList<string> importedNames)
+    {
+        var name = importedNames.FirstOrDefault(n => PhotoFormats.IsPhoto(n)) ?? importedNames.FirstOrDefault();
+        if (name is null) return new ImportedFile(photo, null, "not imported");
+        var from = Path.Combine(staging, name);
+        var to = DestinationPlanner.UniquePath(destinationFolder, photo.FileName, File.Exists);
+        try
+        {
+            File.Move(from, to, overwrite: false);
+            return new ImportedFile(photo, to, null);
+        }
+        catch (IOException ex) { return new ImportedFile(photo, null, ex.Message); }
+    }
+}
